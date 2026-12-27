@@ -70,9 +70,6 @@
 #amecu-preview .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #amecu-preview .pair label{display:grid;gap:4px;font-size:13px;font-weight:700;min-width:0}
 #amecu-preview input[type=number],#amecu-preview select{min-height:44px;width:100%;border:1px solid #bfd2db;border-radius:7px;background:white;color:#142f43;padding:7px 9px}
-#amecu-preview .dpad{display:grid;grid-template-columns:minmax(44px,1fr) minmax(108px,1.6fr) minmax(44px,1fr);gap:6px;width:100%;max-width:300px;margin-inline:auto}
-#amecu-preview .dpad button{font-size:19px;padding:5px}
-#amecu-preview .dpad .centre{font-size:13px;line-height:1.2;min-height:65px;white-space:normal;padding:6px 3px}
 #amecu-preview .callout{border-left:4px solid var(--teal);background:#eff7f7;padding:11px 13px;border-radius:0 8px 8px 0}
 #amecu-preview .callout p{margin-top:4px}
 #amecu-preview .feedback{padding:10px 12px;border-radius:8px;background:#edf4f8;color:#20394b;border:1px solid #dce6ec;min-height:43px;overflow-wrap:anywhere}
@@ -131,14 +128,6 @@ html{background:#f2f6fa}body{margin:0;background:#f2f6fa}
 #amecu-preview .tutor-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #amecu-preview .tutor-answer{display:grid;gap:8px}
 #amecu-preview .tutor-hints{margin:6px 0;padding-left:22px;display:grid;gap:8px}
-#amecu-preview .tutor-dpad{display:grid;grid-template-columns:minmax(44px,1fr) minmax(130px,2fr) minmax(44px,1fr);gap:6px;align-items:stretch;max-width:390px;margin:0 auto}
-#amecu-preview .tutor-dpad button{padding:6px;line-height:1.2}
-#amecu-preview .tutor-dpad .up{grid-column:2;grid-row:1}
-#amecu-preview .tutor-dpad .left{grid-column:1;grid-row:2}
-#amecu-preview .tutor-dpad .reset{grid-column:2;grid-row:2}
-#amecu-preview .tutor-dpad .right{grid-column:3;grid-row:2}
-#amecu-preview .tutor-dpad .down{grid-column:2;grid-row:3}
-#amecu-preview .tutor-dpad .arrow{font-size:22px}
 #amecu-preview .tutor-explain{background:#f1f8f7;border:1px solid #c5e5df;border-radius:8px;padding:13px}
 #amecu-preview .tutor-explain ol{margin:8px 0 0;padding-left:22px}
 #amecu-preview .tutor-count{font-size:13px;color:var(--muted)}
@@ -175,13 +164,11 @@ html{background:#f2f6fa}body{margin:0;background:#f2f6fa}
 #amecu-preview .fr-topic{color:var(--teal);font-weight:750;font-size:13px}
 #amecu-preview .fr-steps{display:grid;gap:10px}
 #amecu-preview .fr-steps .dg-controls{margin-top:0}
-#amecu-preview .fr-dpad button{min-height:44px}
 #amecu-preview .fr-first{font-size:14px;color:var(--muted)}
 </style>
 <style>
 #amecu-preview .su-kind{font-size:13px;font-weight:750;color:var(--teal)}
 #amecu-preview .su-note{font-size:14px;color:var(--muted)}
-#amecu-preview .su-dpad button{min-height:44px}
 #amecu-preview .su-review-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px}
 #amecu-preview .su-result-text{font-size:14px;color:var(--muted)}
 </style>
@@ -228,51 +215,132 @@ html{background:#f2f6fa}body{margin:0;background:#f2f6fa}
 @media(max-width:440px){#amecu-preview .dim-title h3,#amecu-preview .dim-row>p.res-small{min-height:0}}
 @media(prefers-reduced-motion:reduce){#amecu-preview .dim-ring .dim-arc{transition:none}}
 </style>
+<style>
+#amecu-preview .dpad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:6px;width:100%;max-width:400px;margin-inline:auto;align-items:stretch;container-type:inline-size}
+#amecu-preview .dpad button{min-width:0;min-height:48px;line-height:1.15;padding:6px 3px;display:flex;align-items:center;justify-content:center;gap:4px}
+#amecu-preview .dpad .arrow{background:var(--navy);color:white;border-color:var(--navy)}
+#amecu-preview .dpad .arrow:hover:not(:disabled){background:var(--teal);border-color:var(--teal)}
+#amecu-preview .dpad .dir-symbol{font-size:22px;line-height:1}
+#amecu-preview .dpad .dir-label{font-size:12px;white-space:nowrap;font-weight:700}
+#amecu-preview .dpad .up{grid-column:2;grid-row:1}
+#amecu-preview .dpad .left{grid-column:1;grid-row:2}
+#amecu-preview .dpad .reset{grid-column:2;grid-row:2;font-size:13px;min-height:64px;white-space:normal;overflow-wrap:normal}
+#amecu-preview .dpad .right{grid-column:3;grid-row:2;flex-direction:row-reverse}
+#amecu-preview .dpad .down{grid-column:2;grid-row:3}
+#amecu-preview .quadrant-explain{margin-top:8px}
+#amecu-preview .quadrant-explain .qcell{font-size:13px}
+#amecu-preview .quadrant-explain small{line-height:1.5}
+@container (max-width:340px){#amecu-preview .dpad .left,#amecu-preview .dpad .right{flex-direction:column;gap:3px}}
+@container (max-width:255px){#amecu-preview .dpad .dir-label{font-size:11px}#amecu-preview .dpad .reset{font-size:12px}}
+</style>
+<style>
+#amecu-preview .ci-table-wrap{overflow-x:auto;max-width:100%}
+#amecu-preview .ci-table{min-width:280px}
+#amecu-preview .ci-table th:first-child{width:16%;text-align:center}
+#amecu-preview .ci-table td{text-align:center}
+#amecu-preview .ci-table th{font-size:13px;overflow-wrap:normal}
+#amecu-preview .ci-table td:last-child,#amecu-preview .ci-table th:last-child{width:32%}
+#amecu-preview .ci-table input{width:100%;min-height:44px;border:1px solid #bfd2db;border-radius:7px;background:white;color:var(--ink);padding:7px 5px;text-align:center}
+#amecu-preview .ci-question .feedback:empty{display:none}
+@media(max-width:410px){#amecu-preview .ci-table th,#amecu-preview .ci-table td{padding:6px 3px;font-size:12px}#amecu-preview .ci-table input{font-size:13px}}
+</style>
+<style>
+#amecu-preview .dpad .reset,#amecu-preview #ac-ex-reset{background:#A94B22;color:#fff;border-color:#A94B22;font-weight:750}
+#amecu-preview .dpad .reset:hover:not(:disabled),#amecu-preview #ac-ex-reset:hover:not(:disabled){background:#873b1a;border-color:#873b1a;color:#fff}
+#amecu-preview .ci-workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+#amecu-preview .ci-table input[aria-invalid="true"]{border-color:#a95b08}
+@media(max-width:900px){#amecu-preview .ci-workspace{grid-template-columns:1fr}}
+</style>
+<style>
+#amecu-preview .loc-instructions{display:grid;gap:7px}
+#amecu-preview .loc-instructions p{margin:0}
+#amecu-preview .loc-instructions #ac-l-step-x strong{color:#215fc1}
+#amecu-preview .loc-instructions #ac-l-step-y strong{color:#71329b}
+#amecu-preview .loc-instructions p[aria-current="step"]{font-weight:650}
+#amecu-preview .loc-instructions #ac-l-result{padding-top:4px;border-top:1px solid var(--line)}
+</style>
 </head>
 <body>
 <div id="amecu-preview">
 
-<header><div style="font-size:14px;font-weight:700;letter-spacing:.03em">UNIVERSIDAD DE PUERTO RICO<br>RECINTO DE RÍO PIEDRAS</div><div style="border-top:1px solid #527083;margin:12px 0"></div><strong>ƒ &nbsp; MECU 3031</strong><div style="font-size:17px">Métodos Cuantitativos</div><div style="font-size:14px;color:#c8dee7">Prof. Yency E. Choque</div></header>
+<header><div style="font-size:14px;font-weight:700;letter-spacing:.03em">UNIVERSIDAD DE PUERTO RICO<br>RECINTO DE RÍO PIEDRAS</div><div style="border-top:1px solid #527083;margin:12px 0"></div><strong>ƒ &nbsp; MECU 3031</strong><div style="font-size:17px">Métodos Cuantitativos</div><div style="font-size:14px;color:#c8dee7">Prof. Yency E. Choque Dextre</div></header>
 <div class="titlebar"><a class="return-link" href="../index.html">← Volver a mis clases</a><div class="eyebrow">AMECU · Unidad I — Álgebra lineal</div><h1>Clase 1. Sistema de coordenadas cartesianas</h1><div class="title-actions"><p>Descubre cómo localizar puntos y representar posiciones en el plano.</p><div class="tutor-actions"><button class="primary" id="ac-practice-link">Práctica</button><button class="primary" id="ac-tutor-link">Tutor</button><button class="primary" id="ac-eval-link">Evaluaciones</button><button class="primary" id="ac-res-link">Resultados</button></div></div></div>
 <div class="shell">
 <aside class="nav" aria-label="Secciones de la clase"><div class="navheading"><span>Contenido</span><span id="ac-progress-txt">1 de 8</span></div><div class="progress"><span id="ac-progress" style="width:12.5%"></span></div><div id="ac-nav" style="display:contents"></div><button id="ac-tutor-nav">Tutor guiado</button><button id="ac-eval-nav">Evaluaciones</button><button id="ac-res-nav">Resultados del aprendizaje</button></aside>
 <main class="main" id="ac-main">
 <section class="panel" data-section="0">
-<div class="sectionhead"><div class="eyebrow">Explora y descubre</div><h2>1. La búsqueda del tesoro</h2><p>Imagina que llegas a una isla. Desde el campamento, el mapa da dos instrucciones para encontrar un cofre escondido.</p></div>
+<div class="sectionhead"><div class="eyebrow">Explora y descubre</div><h2>1. La búsqueda del tesoro</h2><p>Imagina que llegas a una isla. El campamento de la isla está ubicado en el origen (0,0). Desde el campamento, el mapa da dos instrucciones para encontrar un cofre escondido.</p></div>
 <details><summary>Objetivos de aprendizaje</summary><ol class="list"><li>Identificar los ejes X e Y, el origen y los cuadrantes.</li><li>Interpretar pares ordenados.</li><li>Localizar puntos a partir de sus coordenadas.</li><li>Determinar coordenadas a partir de un punto dado.</li><li>Reconocer cuadrantes y puntos situados en los ejes.</li><li>Aplicar el sistema cartesiano en situaciones cotidianas y de negocios.</li></ol></details>
-<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-treasure" role="img" aria-label="Mapa del tesoro con ejes X e Y y explorador móvil"></svg><div class="graph-note">Mapa cuadriculado • Cada casilla representa una unidad.</div></div><div class="stack"><span class="mapchip">Misión: encuentra el cofre</span><div class="callout"><strong>La pista</strong><p>Desde el campamento, avanza 7 unidades hacia la derecha y 2 unidades hacia abajo.</p></div><p><strong>Antes de moverte:</strong> ¿basta con saber que el tesoro está 7 unidades a la derecha?</p><div class="choices"><button data-predict="yes">Sí</button><button data-predict="no">No</button></div><div class="feedback" id="ac-predict-feedback" aria-live="polite"></div><div class="live"><span class="label">Tu posición</span><span class="large" id="ac-t-pos">(0, 0)</span></div><div class="dpad" aria-label="Mover explorador"><span></span><button data-move="0,1" aria-label="Arriba">↑</button><span></span><button data-move="-1,0" aria-label="Izquierda">←</button><button class="centre" id="ac-t-reset" aria-label="Regresar al origen (0,0)">Regresar<br>al origen<br>(0,0)</button><button data-move="1,0" aria-label="Derecha">→</button><span></span><button data-move="0,-1" aria-label="Abajo">↓</button><span></span></div><button class="primary" id="ac-t-check">Buscar tesoro</button><div id="ac-t-feedback" class="feedback" aria-live="polite">Mueve al explorador con las flechas o toca el mapa.</div></div></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-treasure" role="img" aria-label="Mapa del tesoro con ejes X e Y y explorador móvil"></svg><div class="graph-note">Mapa cuadriculado • Cada casilla representa una unidad.</div></div><div class="stack"><span class="mapchip">Misión: encuentra el cofre</span><div class="callout"><strong>La pista</strong><p>Desde el campamento, avanza 7 unidades hacia la derecha y 2 unidades hacia abajo.</p></div><p><strong>Antes de moverte:</strong> ¿basta con saber que el tesoro está 7 unidades a la derecha?</p><div class="choices"><button data-predict="yes">Sí</button><button data-predict="no">No</button></div><div class="feedback" id="ac-predict-feedback" aria-live="polite"></div><div class="live"><span class="label">Tu posición</span><span class="large" id="ac-t-pos">(0, 0)</span></div><div class="pair"><label>Coordenada x<input id="ac-t-x" type="number" min="-8" max="8" step="1" value="0"></label><label>Coordenada y<input id="ac-t-y" type="number" min="-8" max="8" step="1" value="0"></label></div><div class="dpad" id="ac-t-dpad" role="group" aria-label="Controles de dirección"><button type="button" class="up arrow" data-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-t-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div><button class="primary" id="ac-t-check">Buscar tesoro</button><div id="ac-t-feedback" class="feedback" aria-live="polite">Mueve al explorador con las flechas o toca el mapa.</div></div></div>
 <div class="callout"><strong>Reflexiona</strong><p>Para comunicar una posición con precisión necesitamos dos números: uno indica el desplazamiento horizontal y otro, el vertical. Esta idea nos conduce al sistema de coordenadas cartesianas.</p></div>
 </section>
 <section class="panel" data-section="1" hidden>
-<div class="sectionhead"><div class="eyebrow">Formaliza lo descubierto</div><h2>2. Sistema de coordenadas cartesianas</h2><p>El sistema de coordenadas cartesianas permite localizar un punto mediante un par ordenado (x, y). Está formado por dos ejes perpendiculares: X e Y.</p></div>
-<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-coordinate" role="img" aria-label="Plano cartesiano manipulable con los ejes X e Y"></svg><div class="graph-note">Arrastra el punto P o modifica las coordenadas.</div></div><div class="stack"><div class="live"><span class="label">Punto P</span><span class="large" id="ac-c-pos">(3, 2)</span><div id="ac-c-location"></div></div><div class="pair"><label>Coordenada x<input id="ac-c-x" type="number" min="-5" max="5" step="1" value="3"></label><label>Coordenada y<input id="ac-c-y" type="number" min="-5" max="5" step="1" value="2"></label></div><button id="ac-c-reset">Regresar al origen (0,0)</button><div class="callout"><strong>El par ordenado (x, y)</strong><p id="ac-c-description"></p></div><div class="step-list"><div class="step"><strong>Eje X</strong><br>Posición horizontal.</div><div class="step"><strong>Eje Y</strong><br>Posición vertical.</div><div class="step"><strong>Origen (0, 0)</strong><br>Intersección de los ejes.</div></div></div></div>
+<div class="sectionhead"><div class="eyebrow">Formaliza lo descubierto</div><h2>2. Sistema de coordenadas cartesianas</h2><p>El sistema de coordenadas cartesianas permite localizar un punto mediante un par ordenado (x, y). Está formado por dos ejes perpendiculares: el eje X (horizontal) y el eje Y (vertical).</p><p>Para localizar un punto, partimos del origen (0,0) y nos desplazamos <strong>primero en la dirección del eje X y luego en la dirección del eje Y</strong>.</p><p>Es importante respetar el orden de las coordenadas: primero x y luego y.</p></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-coordinate" role="img" aria-label="Plano cartesiano manipulable con los ejes X e Y"></svg><div class="graph-note">Arrastra el punto P, usa las flechas o modifica las coordenadas.</div></div><div class="stack"><div class="live"><span class="label">Punto P</span><span class="large" id="ac-c-pos">(3, 2)</span><div id="ac-c-location"></div></div><div class="pair"><label>Coordenada x<input id="ac-c-x" type="number" min="-5" max="5" step="1" value="3"></label><label>Coordenada y<input id="ac-c-y" type="number" min="-5" max="5" step="1" value="2"></label></div><div class="dpad" id="ac-c-dpad" role="group" aria-label="Controles de dirección"><button type="button" class="up arrow" data-c-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-c-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-c-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-c-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-c-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div><div class="callout"><strong>El par ordenado (x, y)</strong><p id="ac-c-description"></p></div><div class="step-list"><div class="step"><strong>Eje X</strong><br>Posición horizontal.</div><div class="step"><strong>Eje Y</strong><br>Posición vertical.</div><div class="step"><strong>Origen (0, 0)</strong><br>Intersección de los ejes.</div></div></div></div>
 </section>
 <section class="panel" data-section="2" hidden>
-<div class="sectionhead"><div class="eyebrow">Reconoce patrones</div><h2>3. Cuadrantes del plano cartesiano</h2><p>Los ejes dividen el plano en cuatro regiones. Arrastra P y observa cómo cambian los signos.</p></div>
-<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-quadrant" role="img" aria-label="Cuatro cuadrantes de colores con punto móvil"></svg><div class="graph-note">Prueba también ubicar P sobre los ejes.</div></div><div class="stack"><div class="live"><span class="label">Ubicación actual</span><span class="large" id="ac-q-pos">(−2, 3)</span><strong id="ac-q-location"></strong><span id="ac-q-sign"></span></div><div class="pair"><label>Coordenada x<input id="ac-q-x" type="number" min="-5" max="5" step="1" value="-2"></label><label>Coordenada y<input id="ac-q-y" type="number" min="-5" max="5" step="1" value="3"></label></div><button id="ac-q-reset">Regresar al origen (0,0)</button><div class="qgrid"><div class="qcell qii">II (−, +)<small>Izquierda · arriba</small></div><div class="qcell qi">I (+, +)<small>Derecha · arriba</small></div><div class="qcell qiii">III (−, −)<small>Izquierda · abajo</small></div><div class="qcell qiv">IV (+, −)<small>Derecha · abajo</small></div></div><div class="callout"><strong>Importante</strong><p>Si alguna coordenada es cero, el punto está sobre un eje (o en el origen). No pertenece a ningún cuadrante.</p></div></div></div>
+<div class="sectionhead"><div class="eyebrow">Reconoce patrones</div><h2>3. Cuadrantes del plano cartesiano</h2><p>Los ejes X e Y dividen el plano cartesiano en cuatro regiones, denominadas <strong>cuadrantes</strong>. Arrastra el punto P y observa cómo cambian los signos de sus coordenadas al pasar de un cuadrante a otro.</p></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-quadrant" role="img" aria-label="Cuatro cuadrantes de colores con punto móvil"></svg><div class="graph-note">Prueba también ubicar P sobre los ejes.</div></div><div class="stack"><div class="live"><span class="label">Ubicación actual</span><span class="large" id="ac-q-pos">(−2, 3)</span><strong id="ac-q-location"></strong><span id="ac-q-sign"></span></div><div class="pair"><label>Coordenada x<input id="ac-q-x" type="number" min="-5" max="5" step="1" value="-2"></label><label>Coordenada y<input id="ac-q-y" type="number" min="-5" max="5" step="1" value="3"></label></div><div class="dpad" id="ac-q-dpad" role="group" aria-label="Controles de dirección"><button type="button" class="up arrow" data-q-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-q-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-q-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-q-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-q-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div><div><h3>Observarás que:</h3><div class="qgrid quadrant-explain"><div class="qcell qii">Cuadrante II (−, +)<small>X: valores negativos.<br>Y: valores positivos.<br>Izquierda · arriba</small></div><div class="qcell qi">Cuadrante I (+, +)<small>X: valores positivos.<br>Y: valores positivos.<br>Derecha · arriba</small></div><div class="qcell qiii">Cuadrante III (−, −)<small>X: valores negativos.<br>Y: valores negativos.<br>Izquierda · abajo</small></div><div class="qcell qiv">Cuadrante IV (+, −)<small>X: valores positivos.<br>Y: valores negativos.<br>Derecha · abajo</small></div></div></div><div class="callout"><strong>Observación</strong><p>Los puntos que se encuentran sobre los ejes X e Y, incluyendo el origen (0,0), no pertenecen a ningún cuadrante.</p></div></div></div>
 </section>
 <section class="panel" data-section="3" hidden>
 <div class="sectionhead"><div class="eyebrow">Practica el procedimiento</div><h2>4. Localización de puntos</h2><p>Parte del origen. Desplázate primero en X y luego en Y. El orden de las coordenadas es importante.</p></div>
-<div class="cols"><div class="graph-shell"><svg id="ac-locate" class="plane" role="img" aria-label="Plano cartesiano para visualizar desplazamientos horizontales y verticales"></svg><div class="graph-note">La línea azul indica el desplazamiento horizontal; la vertical, en violeta.</div></div><div class="stack"><div class="live"><span class="label">Punto que queremos localizar</span><span class="large" id="ac-l-target">A(4, 3)</span><div id="ac-l-text">Comienza en el origen.</div></div><div class="pair"><label>Coordenada x<input type="number" id="ac-l-x" min="-5" max="5" step="1" value="4"></label><label>Coordenada y<input type="number" id="ac-l-y" min="-5" max="5" step="1" value="3"></label></div><div class="controls"><button id="ac-l-reset">Regresar al origen (0,0)</button><button class="primary" id="ac-l-next">Siguiente paso</button></div><div class="step-list"><div class="step"><strong>1. Origen</strong><br>Comienza en (0, 0).</div><div class="step"><strong>2. Horizontal</strong><br>x positivo: derecha; x negativo: izquierda.</div><div class="step"><strong>3. Vertical</strong><br>y positivo: arriba; y negativo: abajo.</div></div></div></div>
+<div class="cols"><div class="graph-shell"><svg id="ac-locate" class="plane" role="img" aria-label="Plano cartesiano para visualizar desplazamientos horizontales y verticales"></svg><div class="graph-note">La línea azul indica el desplazamiento horizontal; la vertical, en violeta.</div></div><div class="stack"><div class="live"><span class="label">Punto que queremos localizar</span><span class="large" id="ac-l-target">A(4, 3)</span><div class="loc-instructions" id="ac-l-text" aria-live="polite">
+<p id="ac-l-origin">Comienza en el origen (0, 0).</p>
+<p id="ac-l-step-x"><strong>Paso 1:</strong> <span id="ac-l-step-x-text">Desde el origen, avanza 4 unidades hacia la derecha.</span></p>
+<p id="ac-l-step-y"><strong>Paso 2:</strong> <span id="ac-l-step-y-text">Sube 3 unidades y marca A(4, 3).</span></p>
+<p id="ac-l-result" hidden><strong>Resultado:</strong> <span id="ac-l-result-text"></span></p>
+</div></div><div class="pair"><label>Coordenada x<input type="number" id="ac-l-x" min="-5" max="5" step="1" value="4"></label><label>Coordenada y<input type="number" id="ac-l-y" min="-5" max="5" step="1" value="3"></label></div><p class="muted">Usa las flechas o escribe las coordenadas del punto que quieres localizar. Después, pulsa Siguiente paso.</p><div class="dpad" id="ac-l-dpad" role="group" aria-label="Controles de dirección"><button type="button" class="up arrow" data-l-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-l-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-l-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-l-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-l-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div><button class="primary" id="ac-l-next">Siguiente paso</button></div></div>
 </section>
 <section class="panel" data-section="4" hidden>
-<div class="sectionhead"><div class="eyebrow">Aprende con ejemplos</div><h2>5. Ejercicios resueltos</h2><p>Recorre los cinco ejemplos del material de clase. Revela cada paso de la solución.</p></div>
+<div class="sectionhead"><div class="eyebrow">Aprende con ejemplos</div><h2>5. Ejercicios resueltos</h2><p>Explora los cinco ejemplos del material de clase. Mueve el punto, verifica tu respuesta y consulta la solución paso a paso cuando la necesites.</p></div>
 <div class="exercise-tabs" id="ac-ex-tabs" aria-label="Ejemplo resuelto"></div>
-<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-example" role="img" aria-label="Representación gráfica del ejercicio resuelto"></svg><div class="graph-note" id="ac-ex-note">Representación del ejemplo.</div></div><div class="stack"><h3 id="ac-ex-title"></h3><p id="ac-ex-question"></p><div class="step-list" id="ac-ex-steps"></div><div class="controls"><button id="ac-ex-reset">Regresar al origen (0,0)</button><button class="primary" id="ac-ex-next">Mostrar primer paso</button></div><div class="feedback good" id="ac-ex-answer"></div></div></div>
-</section>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-example" role="img" aria-label="Plano cartesiano del ejercicio resuelto con ejes X e Y y punto móvil"></svg><div class="graph-note" id="ac-ex-note">Arrastra el punto P o utiliza las flechas.</div></div><div class="stack">
+<h3 id="ac-ex-title"></h3><p id="ac-ex-question"></p>
+<div class="live" id="ac-ex-multiple" hidden><span class="label" id="ac-ex-progress">0 de 4 puntos identificados</span><label class="label" for="ac-ex-pick">Punto que quieres localizar</label><select id="ac-ex-pick"><option value="0">Punto A (4, 2)</option><option value="1">Punto B (−5, 3)</option><option value="2">Punto C (−2, −4)</option><option value="3">Punto D (3, −1)</option></select></div>
+<div class="live"><span class="label">Tu punto de exploración</span><strong class="large" id="ac-ex-position">(0, 0)</strong></div><div class="pair"><label>Coordenada x<input id="ac-ex-x" type="number" min="-8" max="8" step="1" value="0"></label><label>Coordenada y<input id="ac-ex-y" type="number" min="-8" max="8" step="1" value="0"></label></div>
+<div class="dpad" id="ac-ex-dpad" role="group" aria-label="Controles de dirección"><button type="button" class="up arrow" data-ex-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-ex-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-ex-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-ex-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-ex-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div>
+<div class="stack" id="ac-ex-quadrant" hidden><label class="label" for="ac-ex-choice">¿A qué cuadrante pertenece el punto?</label><select id="ac-ex-choice"><option value="">Selecciona un cuadrante</option><option value="I">Cuadrante I</option><option value="II">Cuadrante II</option><option value="III">Cuadrante III</option><option value="IV">Cuadrante IV</option></select></div>
+<button class="primary" id="ac-ex-check">Verificar ubicación</button><div class="feedback" id="ac-ex-feedback" aria-live="polite"></div>
+<button id="ac-ex-next">Mostrar primer paso</button><button id="ac-ex-explore" hidden>Volver a explorar mi punto</button>
+<div class="step-list" id="ac-ex-steps"></div><div class="feedback good" id="ac-ex-answer" aria-live="polite"></div>
+</div></div></section>
 <section class="panel" data-section="5" hidden>
-<div class="sectionhead"><div class="eyebrow">Aplica a los negocios</div><h2>6. Ubicación de productos en un almacén</h2><p>Una empresa ficticia de distribución organiza su almacén con una cuadrícula. La recepción es el origen (0, 0); cada unidad equivale a un metro.</p></div>
-<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-warehouse" role="img" aria-label="Plano de almacén ficticio con posiciones de productos y punto móvil"></svg><div class="graph-note">A, B, C y D representan estantes. P representa tu posición.</div></div><div class="stack"><label class="label" for="ac-w-select">Orden de recogido</label><select id="ac-w-select"><option value="0">Producto A — cajas (4, 3)</option><option value="1">Producto B — botellas (−3, 4)</option><option value="2">Producto C — bolsas (−4, −2)</option><option value="3">Producto D — empaques (3, −4)</option></select><p>Ubica al empleado P en el estante solicitado. ¿Qué desplazamiento debe realizar desde la recepción?</p><div class="pair"><label>Posición x (m)<input id="ac-w-x" type="number" min="-5" max="5" step="1" value="0"></label><label>Posición y (m)<input id="ac-w-y" type="number" min="-5" max="5" step="1" value="0"></label></div><button class="primary" id="ac-w-check">Verificar ubicación</button><div class="feedback" id="ac-w-feedback" aria-live="polite"></div><button id="ac-w-reset">Regresar al origen (0,0)</button><div class="callout"><strong>¿Por qué es útil?</strong><p>Las coordenadas permiten comunicar ubicaciones de inventario sin ambigüedades y facilitan la planificación de recorridos.</p></div></div></div>
+<div class="sectionhead"><div class="eyebrow">Aplica a los negocios</div><h2>6. Gastos de clientes en un cine</h2><p>Un cine desea analizar los gastos de sus clientes en entradas y refrescos. Para ello, registra la siguiente información de cinco clientes. Cada valor representa un gasto en dólares.</p></div>
+<div class="ci-workspace">
+<div class="stack"><h3>1. Completa los pares ordenados</h3><p>Escribe en la última columna primero el gasto en entradas (x) y luego el gasto en refrescos (y). Al salir de cada campo, presionar Enter o pulsar Verificar pares ordenados, cada respuesta correcta aparecerá automáticamente en la gráfica.</p>
+<div class="ci-table-wrap"><table class="practice-table ci-table"><thead><tr><th scope="col">Cliente</th><th scope="col">Gasto en entradas (x)</th><th scope="col">Gasto en refrescos (y)</th><th scope="col">Par ordenado (x, y)</th></tr></thead><tbody><tr><th scope="row">A</th><td>$10</td><td>$5</td><td><input type="text" id="ac-ci-pair-0" aria-label="Par ordenado del cliente A" placeholder="(x, y)" autocomplete="off"><span class="row-result" id="ac-ci-row-0" aria-live="polite"></span></td></tr><tr><th scope="row">B</th><td>$20</td><td>$10</td><td><input type="text" id="ac-ci-pair-1" aria-label="Par ordenado del cliente B" placeholder="(x, y)" autocomplete="off"><span class="row-result" id="ac-ci-row-1" aria-live="polite"></span></td></tr><tr><th scope="row">C</th><td>$30</td><td>$5</td><td><input type="text" id="ac-ci-pair-2" aria-label="Par ordenado del cliente C" placeholder="(x, y)" autocomplete="off"><span class="row-result" id="ac-ci-row-2" aria-live="polite"></span></td></tr><tr><th scope="row">D</th><td>$10</td><td>$0</td><td><input type="text" id="ac-ci-pair-3" aria-label="Par ordenado del cliente D" placeholder="(x, y)" autocomplete="off"><span class="row-result" id="ac-ci-row-3" aria-live="polite"></span></td></tr><tr><th scope="row">E</th><td>$20</td><td>$15</td><td><input type="text" id="ac-ci-pair-4" aria-label="Par ordenado del cliente E" placeholder="(x, y)" autocomplete="off"><span class="row-result" id="ac-ci-row-4" aria-live="polite"></span></td></tr></tbody></table></div>
+<button class="primary" id="ac-ci-table-check">Verificar pares ordenados</button>
+<div id="ac-ci-table-feedback" class="feedback" aria-live="polite"></div>
+</div>
+<div class="stack" id="ac-ci-plot-stage">
+<h3>Plano cartesiano</h3>
+<div class="graph-shell"><svg class="plane" id="ac-cinema" role="img" aria-label="Plano cartesiano con gastos en entradas en el eje X y gastos en refrescos en el eje Y"></svg><div class="graph-note">X: gasto en entradas ($) · Y: gasto en refrescos ($)<br>Cada casilla representa $5 en ambos ejes.</div></div>
+<div class="live"><strong id="ac-ci-progress" aria-live="polite">0 de 5 clientes representados</strong><p id="ac-ci-plotted" class="muted" aria-live="polite">Completa los pares ordenados para visualizar los puntos.</p></div>
+<button id="ac-ci-explore-toggle" aria-expanded="false" aria-controls="ac-ci-explore">Explorar el plano (opcional)</button>
+<div class="stack" id="ac-ci-explore" hidden>
+<p class="muted">Mueve el punto P para explorar otras coordenadas. Los puntos verificados de los clientes no se modifican.</p><div class="live"><span class="label">Punto de exploración</span><div class="large" id="ac-ci-position">(0, 0)</div></div>
+<div class="pair"><label>Coordenada x ($)<input type="number" id="ac-ci-x" min="-35" max="35" step="5" value="0" inputmode="numeric"></label><label>Coordenada y ($)<input type="number" id="ac-ci-y" min="-35" max="35" step="5" value="0" inputmode="numeric"></label></div>
+<div class="dpad" id="ac-ci-dpad" role="group" aria-label="Controles de dirección"><button type="button" class="up arrow" data-ci-move="0,1" aria-label="Arriba: 5 dólares"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-ci-move="-1,0" aria-label="Izquierda: 5 dólares"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-ci-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-ci-move="1,0" aria-label="Derecha: 5 dólares"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-ci-move="0,-1" aria-label="Abajo: 5 dólares"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div>
+<div id="ac-ci-feedback" class="feedback" aria-live="polite"></div>
+</div>
+</div></div>
+<div class="stack" id="ac-ci-interpret" hidden><h3>2. Interpreta la gráfica</h3>
+<div class="ci-question live"><label for="ac-ci-q1"><strong>¿Qué clientes están en el cuadrante I?</strong></label><select id="ac-ci-q1"><option value="">Selecciona una respuesta</option><option value="a">A, B, C y E</option><option value="b">Todos los clientes</option><option value="c">Solo D</option></select><div class="feedback" id="ac-ci-a1" aria-live="polite"></div></div>
+<div class="ci-question live"><label for="ac-ci-q2"><strong>¿Qué cliente no gastó dinero en refrescos y sobre qué eje está su punto?</strong></label><select id="ac-ci-q2"><option value="">Selecciona una respuesta</option><option value="a">Cliente E, eje Y</option><option value="b">Cliente D, eje X</option><option value="c">Cliente D, eje Y</option></select><div class="feedback" id="ac-ci-a2" aria-live="polite"></div></div>
+<div class="ci-question live"><label for="ac-ci-q3"><strong>¿Qué significa el par ordenado (20, 15) del cliente E?</strong></label><select id="ac-ci-q3"><option value="">Selecciona una respuesta</option><option value="a">Gastó $15 en entradas y $20 en refrescos.</option><option value="b">Compró 20 entradas y 15 refrescos.</option><option value="c">Gastó $20 en entradas y $15 en refrescos.</option></select><div class="feedback" id="ac-ci-a3" aria-live="polite"></div></div>
+<button class="primary" id="ac-ci-interpret-check">Verificar interpretaciones</button><div class="feedback" id="ac-ci-interpret-feedback" aria-live="polite"></div></div>
+<div class="callout"><strong>¿Por qué es útil?</strong><p>Una tabla de gastos puede transformarse en pares ordenados y representarse gráficamente para comparar el comportamiento de los clientes.</p></div>
+<button id="ac-ci-restart">Reiniciar actividad del cine</button>
 </section>
 <section class="panel" data-section="6" hidden>
 <div class="sectionhead"><div class="eyebrow">Practica de forma autónoma</div><h2>7. Práctica propuesta</h2><p>Resuelve los cuatro ejercicios de práctica. Al final, encontrarás un ejercicio complementario aplicado a los negocios.</p></div>
 <div class="exercise-tabs" id="ac-pr-tabs" aria-label="Ejercicio de práctica"></div>
 <div class="live"><div class="label" id="ac-pr-progress">0 de 17 apartados correctos</div><h3 id="ac-pr-title"></h3><p id="ac-pr-enunciado"></p><div id="ac-pr-list"></div><p id="ac-pr-question"></p><div class="item-nav" id="ac-pr-items" aria-label="Apartados del ejercicio"></div></div>
-<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-practice" role="img" aria-label="Plano de la práctica"></svg><div class="graph-note" id="ac-pr-note"></div></div><div class="stack"><div id="ac-pr-coordinate" class="pair"><label>Coordenada x<input id="ac-pr-x" type="number" min="-8" max="8" step="1" value="0"></label><label>Coordenada y<input id="ac-pr-y" type="number" min="-8" max="8" step="1" value="0"></label></div><div id="ac-pr-quadrant" class="choices" hidden><button data-qchoice="I">Cuadrante I</button><button data-qchoice="II">Cuadrante II</button><button data-qchoice="III">Cuadrante III</button><button data-qchoice="IV">Cuadrante IV</button><button data-qchoice="X">Eje X</button><button data-qchoice="Y">Eje Y</button><button data-qchoice="O">Origen</button></div><div id="ac-pr-table" hidden><table class="practice-table"><thead><tr><th scope="col">Punto</th><th scope="col">Cuadrante</th></tr></thead><tbody><tr><td>(3, 5)</td><td><select id="ac-table-0" aria-label="Cuadrante de (3, 5)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-0"></span></td></tr><tr><td>(−4, 2)</td><td><select id="ac-table-1" aria-label="Cuadrante de (−4, 2)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-1"></span></td></tr><tr><td>(−2, −3)</td><td><select id="ac-table-2" aria-label="Cuadrante de (−2, −3)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-2"></span></td></tr><tr><td>(6, −1)</td><td><select id="ac-table-3" aria-label="Cuadrante de (6, −1)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-3"></span></td></tr></tbody></table></div><button class="primary" id="ac-pr-check">Verificar respuesta</button><div class="controls"><button id="ac-pr-hint">Ver pista</button><button id="ac-pr-retry">Regresar al origen (0,0)</button><button id="ac-pr-solution">Ver solución</button></div><div id="ac-pr-feedback" class="feedback" aria-live="polite"></div><button id="ac-pr-next">Siguiente apartado →</button></div></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-practice" role="img" aria-label="Plano de la práctica"></svg><div class="graph-note" id="ac-pr-note"></div></div><div class="stack"><div id="ac-pr-coordinate" class="pair"><label>Coordenada x<input id="ac-pr-x" type="number" min="-8" max="8" step="1" value="0"></label><label>Coordenada y<input id="ac-pr-y" type="number" min="-8" max="8" step="1" value="0"></label></div><div class="dpad" id="ac-pr-dpad" role="group" aria-label="Controles de dirección"><button type="button" class="up arrow" data-pr-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-pr-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-pr-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-pr-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-pr-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div><div id="ac-pr-quadrant" class="choices" hidden><button data-qchoice="I">Cuadrante I</button><button data-qchoice="II">Cuadrante II</button><button data-qchoice="III">Cuadrante III</button><button data-qchoice="IV">Cuadrante IV</button><button data-qchoice="X">Eje X</button><button data-qchoice="Y">Eje Y</button><button data-qchoice="O">Origen</button></div><div id="ac-pr-table" hidden><table class="practice-table"><thead><tr><th scope="col">Punto</th><th scope="col">Cuadrante</th></tr></thead><tbody><tr><td>(3, 5)</td><td><select id="ac-table-0" aria-label="Cuadrante de (3, 5)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-0"></span></td></tr><tr><td>(−4, 2)</td><td><select id="ac-table-1" aria-label="Cuadrante de (−4, 2)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-1"></span></td></tr><tr><td>(−2, −3)</td><td><select id="ac-table-2" aria-label="Cuadrante de (−2, −3)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-2"></span></td></tr><tr><td>(6, −1)</td><td><select id="ac-table-3" aria-label="Cuadrante de (6, −1)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-3"></span></td></tr></tbody></table></div><button class="primary" id="ac-pr-check">Verificar respuesta</button><div class="controls"><button id="ac-pr-hint">Ver pista</button><button id="ac-pr-retry" hidden>Intentar nuevamente</button><button id="ac-pr-solution">Ver solución</button></div><div id="ac-pr-feedback" class="feedback" aria-live="polite"></div><button id="ac-pr-next">Siguiente apartado →</button></div></div>
 </section>
 <section class="panel" data-section="7" hidden>
 <div class="sectionhead"><div class="eyebrow">Consolida lo aprendido</div><h2>8. ¿Qué hemos aprendido?</h2><p>El sistema de coordenadas cartesianas permite representar una posición mediante dos números.</p></div>
-<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-summary" role="img" aria-label="Resumen de los cuadrantes con cuatro puntos ejemplares y el punto P interactivo"></svg><div class="graph-note">Arrastra P para repasar los cuadrantes y los ejes.</div></div><div class="stack"><div class="qgrid"><div class="qcell qii">II (−, +)</div><div class="qcell qi">I (+, +)</div><div class="qcell qiii">III (−, −)</div><div class="qcell qiv">IV (+, −)</div></div><div class="summary"><div><strong>Eje X</strong>Horizontal</div><div><strong>Eje Y</strong>Vertical</div><div><strong>(0, 0)</strong>Origen</div><div><strong>(x, y)</strong>Par ordenado</div></div><div class="live"><span class="label">Punto de repaso</span><strong id="ac-s-pos">P(0, 0)</strong><div class="pair"><label>Coordenada x<input id="ac-s-x" type="number" min="-5" max="5" step="1" value="0"></label><label>Coordenada y<input id="ac-s-y" type="number" min="-5" max="5" step="1" value="0"></label></div><button id="ac-s-reset">Regresar al origen (0,0)</button></div><div class="callout"><strong>Recuerda</strong><p>Un punto sobre un eje no pertenece a ningún cuadrante. Primero localiza x; luego y.</p></div><div class="live"><strong id="ac-summary-score">Práctica: 0 de 17 apartados correctos</strong><button id="ac-summary-review" class="primary">Volver a los ejercicios</button></div></div></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-summary" role="img" aria-label="Resumen de los cuadrantes con cuatro puntos ejemplares y el punto P interactivo"></svg><div class="graph-note">Arrastra P o usa las flechas para repasar los cuadrantes y los ejes.</div></div><div class="stack"><div class="qgrid"><div class="qcell qii">II (−, +)</div><div class="qcell qi">I (+, +)</div><div class="qcell qiii">III (−, −)</div><div class="qcell qiv">IV (+, −)</div></div><div class="summary"><div><strong>Eje X</strong>Horizontal</div><div><strong>Eje Y</strong>Vertical</div><div><strong>(0, 0)</strong>Origen</div><div><strong>(x, y)</strong>Par ordenado</div></div><div class="live"><span class="label">Punto de repaso</span><strong id="ac-s-pos">P(0, 0)</strong><div class="pair"><label>Coordenada x<input id="ac-s-x" type="number" min="-5" max="5" step="1" value="0"></label><label>Coordenada y<input id="ac-s-y" type="number" min="-5" max="5" step="1" value="0"></label></div><div class="dpad" id="ac-s-dpad" role="group" aria-label="Controles de dirección"><button type="button" class="up arrow" data-s-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-s-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-s-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-s-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-s-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div></div><div class="callout"><strong>Recuerda</strong><p>Un punto sobre un eje no pertenece a ningún cuadrante. Primero localiza x; luego y.</p></div><div class="live"><strong id="ac-summary-score">Práctica: 0 de 17 apartados correctos</strong><button id="ac-summary-review" class="primary">Volver a los ejercicios</button></div></div></div>
 <div class="callout"><strong>Próximo paso</strong><p>Con estas ideas podremos representar rectas y estudiar la pendiente como razón de cambio.</p></div>
 </section>
 <section class="panel" data-section="8" hidden>
@@ -280,9 +348,9 @@ html{background:#f2f6fa}body{margin:0;background:#f2f6fa}
 <div class="tutor-topic"><label for="ac-tu-topic"><strong>¿Qué tema quieres reforzar?</strong></label><select id="ac-tu-topic"><option value="0">Ejes y origen</option><option value="1">Lectura de pares ordenados</option><option value="2">Signos y desplazamientos</option><option value="3">Cuadrantes</option><option value="4" selected>Localización de puntos</option><option value="5">Puntos sobre los ejes</option><option value="6">Aplicaciones a los negocios</option></select></div>
 <div class="live"><span class="label" id="ac-tu-count">Ejercicio guiado</span><h3 id="ac-tu-prompt"></h3><p id="ac-tu-instruction"></p></div>
 <div class="cols">
-<div class="stack" id="ac-tu-visual"><div class="graph-shell"><svg class="plane" id="ac-tutor-graph" role="img" aria-label="Plano cartesiano del tutor, con ejes X e Y"></svg><div class="graph-note tutor-graph-note" id="ac-tu-graph-note"></div></div><div class="tutor-dpad" id="ac-tu-dpad" hidden><button class="up arrow" data-tu-move="0,1" aria-label="Subir una unidad">↑</button><button class="left arrow" data-tu-move="-1,0" aria-label="Mover a la izquierda">←</button><button class="reset" id="ac-tu-reset">Regresar al origen (0,0)</button><button class="right arrow" data-tu-move="1,0" aria-label="Mover a la derecha">→</button><button class="down arrow" data-tu-move="0,-1" aria-label="Bajar una unidad">↓</button></div></div>
+<div class="stack" id="ac-tu-visual"><div class="graph-shell"><svg class="plane" id="ac-tutor-graph" role="img" aria-label="Plano cartesiano del tutor, con ejes X e Y"></svg><div class="graph-note tutor-graph-note" id="ac-tu-graph-note"></div></div></div>
 <div class="stack">
-<div class="live tutor-answer"><strong>Tu respuesta</strong><div id="ac-tu-choice-wrap" hidden><label for="ac-tu-choice">Selecciona una opción</label><select id="ac-tu-choice"></select></div><div class="pair" id="ac-tu-pair"><label>Coordenada x<input id="ac-tu-x" type="number" min="-8" max="8" step="1" inputmode="numeric" placeholder="x"></label><label>Coordenada y<input id="ac-tu-y" type="number" min="-8" max="8" step="1" inputmode="numeric" placeholder="y"></label></div><button class="primary" id="ac-tu-check">Comprobar respuesta</button><div id="ac-tu-feedback" class="feedback" role="status" aria-live="polite">Intenta resolver el ejercicio.</div><span class="tutor-count" id="ac-tu-attempts"></span></div>
+<div class="live tutor-answer"><strong>Tu respuesta</strong><div id="ac-tu-choice-wrap" hidden><label for="ac-tu-choice">Selecciona una opción</label><select id="ac-tu-choice"></select></div><div class="pair" id="ac-tu-pair"><label>Coordenada x<input id="ac-tu-x" type="number" min="-8" max="8" step="1" inputmode="numeric" placeholder="x"></label><label>Coordenada y<input id="ac-tu-y" type="number" min="-8" max="8" step="1" inputmode="numeric" placeholder="y"></label></div><div class="dpad" id="ac-tu-dpad" role="group" aria-label="Controles de dirección" hidden><button type="button" class="up arrow" data-tu-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-tu-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-tu-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-tu-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-tu-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div><button class="primary" id="ac-tu-check">Comprobar respuesta</button><div id="ac-tu-feedback" class="feedback" role="status" aria-live="polite">Intenta resolver el ejercicio.</div><span class="tutor-count" id="ac-tu-attempts"></span></div>
 <div class="callout"><strong>Pistas progresivas</strong><p id="ac-tu-hint-status">Responde primero para activar las pistas.</p><ol class="tutor-hints" id="ac-tu-hints" aria-live="polite" hidden></ol><button id="ac-tu-hint" disabled>Solicitar pista</button></div>
 <div class="tutor-explain"><strong>Explicación paso a paso</strong><p id="ac-tu-explain-status">Disponible al acertar, o después de dos intentos incorrectos y las tres pistas.</p><button id="ac-tu-explain" disabled>Ver explicación</button><div id="ac-tu-steps" hidden aria-live="polite"></div></div>
 <div class="tutor-toolbar"><button id="ac-tu-new" class="primary">Nuevo ejercicio</button><button id="ac-tu-return">Volver a la clase</button></div>
@@ -325,10 +393,10 @@ html{background:#f2f6fa}body{margin:0;background:#f2f6fa}
 <div class="dg-meta" aria-live="polite"><span id="ac-fr-position"></span><span id="ac-fr-answered"></span></div><div class="dg-track" aria-hidden="true"><span id="ac-fr-progress" style="width:0%"></span></div>
 <div class="fr-steps"><div class="fr-topic" id="ac-fr-topic"></div><h3 id="ac-fr-prompt"></h3></div>
 <div class="cols"><div class="stack"><div class="graph-shell"><svg class="plane" id="ac-fr-graph" role="img" aria-label="Plano cartesiano formativo con X e Y"></svg><div class="graph-note" id="ac-fr-graph-note"></div></div>
-<div class="tutor-dpad fr-dpad" id="ac-fr-dpad" hidden><button class="up arrow" data-fr-move="0,1" aria-label="Subir una unidad">↑</button><button class="left arrow" data-fr-move="-1,0" aria-label="Mover a la izquierda">←</button><button class="reset" id="ac-fr-reset">Regresar al origen (0,0)</button><button class="right arrow" data-fr-move="1,0" aria-label="Mover a la derecha">→</button><button class="down arrow" data-fr-move="0,-1" aria-label="Bajar una unidad">↓</button></div></div>
+</div>
 <div class="stack"><div class="live tutor-answer"><strong>Tu respuesta</strong>
 <div class="dg-options" id="ac-fr-choice" role="group" aria-label="Selecciona una respuesta" hidden><button type="button" data-fr-option="0" aria-pressed="false"></button><button type="button" data-fr-option="1" aria-pressed="false"></button><button type="button" data-fr-option="2" aria-pressed="false"></button><button type="button" data-fr-option="3" aria-pressed="false"></button></div>
-<div class="pair" id="ac-fr-pair"><label>Coordenada x<input id="ac-fr-x" type="number" min="-5" max="5" step="1" inputmode="numeric" placeholder="x"></label><label>Coordenada y<input id="ac-fr-y" type="number" min="-5" max="5" step="1" inputmode="numeric" placeholder="y"></label></div>
+<div class="pair" id="ac-fr-pair"><label>Coordenada x<input id="ac-fr-x" type="number" min="-5" max="5" step="1" inputmode="numeric" placeholder="x"></label><label>Coordenada y<input id="ac-fr-y" type="number" min="-5" max="5" step="1" inputmode="numeric" placeholder="y"></label></div><div class="dpad" id="ac-fr-dpad" role="group" aria-label="Controles de dirección" hidden><button type="button" class="up arrow" data-fr-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-fr-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-fr-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-fr-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-fr-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div>
 <button class="primary" id="ac-fr-check">Comprobar respuesta</button><button id="ac-fr-retry" hidden>Volver a intentar</button><div class="label" id="ac-fr-attempts"></div></div><div class="feedback" id="ac-fr-feedback" aria-live="polite"></div></div></div>
 <div class="dg-controls"><button id="ac-fr-prev">← Anterior</button><button class="primary" id="ac-fr-next">Siguiente ejercicio →</button><button class="primary" id="ac-fr-finish" hidden>Finalizar evaluación</button></div>
 </div>
@@ -348,8 +416,8 @@ html{background:#f2f6fa}body{margin:0;background:#f2f6fa}
 <div class="stack" id="ac-su-quiz" hidden>
 <div class="dg-meta" aria-live="polite"><span id="ac-su-position"></span><span id="ac-su-answered"></span></div><div class="dg-track" aria-hidden="true"><span id="ac-su-progress" style="width:0%"></span></div>
 <div class="stack"><div class="su-kind" id="ac-su-kind"></div><h3 id="ac-su-prompt"></h3></div>
-<div class="cols" id="ac-su-layout"><div class="stack" id="ac-su-visual"><div class="graph-shell"><svg class="plane" id="ac-su-graph" role="img" aria-label="Plano cartesiano de la evaluación sumativa con ejes X e Y"></svg><div class="graph-note" id="ac-su-graph-note"></div></div><div class="tutor-dpad su-dpad" id="ac-su-dpad" hidden><button class="up arrow" data-su-move="0,1" aria-label="Subir una unidad">↑</button><button class="left arrow" data-su-move="-1,0" aria-label="Mover a la izquierda">←</button><button class="reset" id="ac-su-reset">Regresar al origen (0,0)</button><button class="right arrow" data-su-move="1,0" aria-label="Mover a la derecha">→</button><button class="down arrow" data-su-move="0,-1" aria-label="Bajar una unidad">↓</button></div></div>
-<div class="live tutor-answer"><strong>Tu respuesta</strong><div class="dg-options" id="ac-su-choice" role="group" aria-label="Selecciona una respuesta"><button type="button" data-su-option="0" aria-pressed="false"></button><button type="button" data-su-option="1" aria-pressed="false"></button><button type="button" data-su-option="2" aria-pressed="false"></button><button type="button" data-su-option="3" aria-pressed="false"></button></div><div class="pair" id="ac-su-pair" hidden><label>Coordenada x<input id="ac-su-x" type="number" min="-5" max="5" step="1" inputmode="numeric" placeholder="x"></label><label>Coordenada y<input id="ac-su-y" type="number" min="-5" max="5" step="1" inputmode="numeric" placeholder="y"></label></div><p class="su-note">La respuesta se guarda cuando presionas Guardar y continuar. Para pares ordenados, escribe dos enteros entre −5 y 5.</p><div id="ac-su-validation" role="status" class="feedback"></div></div></div>
+<div class="cols" id="ac-su-layout"><div class="stack" id="ac-su-visual"><div class="graph-shell"><svg class="plane" id="ac-su-graph" role="img" aria-label="Plano cartesiano de la evaluación sumativa con ejes X e Y"></svg><div class="graph-note" id="ac-su-graph-note"></div></div></div>
+<div class="live tutor-answer"><strong>Tu respuesta</strong><div class="dg-options" id="ac-su-choice" role="group" aria-label="Selecciona una respuesta"><button type="button" data-su-option="0" aria-pressed="false"></button><button type="button" data-su-option="1" aria-pressed="false"></button><button type="button" data-su-option="2" aria-pressed="false"></button><button type="button" data-su-option="3" aria-pressed="false"></button></div><div class="pair" id="ac-su-pair" hidden><label>Coordenada x<input id="ac-su-x" type="number" min="-5" max="5" step="1" inputmode="numeric" placeholder="x"></label><label>Coordenada y<input id="ac-su-y" type="number" min="-5" max="5" step="1" inputmode="numeric" placeholder="y"></label></div><div class="dpad" id="ac-su-dpad" role="group" aria-label="Controles de dirección" hidden><button type="button" class="up arrow" data-su-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span><span class="dir-label">Arriba</span></button><button type="button" class="left arrow" data-su-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span><span class="dir-label">Izquierda</span></button><button type="button" class="reset" id="ac-su-reset" aria-label="Regresar al origen (0,0)">Regresar al origen (0,0)</button><button type="button" class="right arrow" data-su-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span><span class="dir-label">Derecha</span></button><button type="button" class="down arrow" data-su-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span><span class="dir-label">Abajo</span></button></div><p class="su-note">La respuesta se guarda cuando presionas Guardar y continuar. Para pares ordenados, escribe dos enteros entre −5 y 5.</p><div id="ac-su-validation" role="status" class="feedback"></div></div></div>
 <div class="dg-controls"><button id="ac-su-prev">← Anterior</button><button class="primary" id="ac-su-next">Guardar y continuar →</button></div>
 </div>
 <div class="stack" id="ac-su-confirm" hidden>
@@ -414,7 +482,14 @@ const feedback=(el,msg,type='')=>{el.textContent=msg;el.className='feedback'+(ty
 const clamp=(v,m)=>Math.max(-m,Math.min(m,Math.round(v)));
 const controls=(x,y,set,max)=>{for(const input of [x,y])input.addEventListener('change',()=>{if(input.value==='')input.value='0';set([clamp(Number(x.value)||0,max),clamp(Number(y.value)||0,max)])})};
 const pointInput=(x,y,p)=>{x.value=p[0];y.value=p[1]};
-const plane=(id,max,{interactive=false,treasure=false,quadrants=true,axisOnly=false}={})=>{
+// Reusable controls: one unit per button, within the limits of each activity.
+const bindDirections=(prefix,get,set,max,enabled=()=>true)=>{
+ all('[data-'+prefix+'-move]').forEach(b=>b.onclick=()=>{if(!enabled())return;
+ const d=b.dataset[prefix+'Move'].split(',').map(Number),p=get();
+ set([clamp(p[0]+d[0],max),clamp(p[1]+d[1],max)])});
+};
+const readPair=prefix=>[Number($(prefix+'-x').value)||0,Number($(prefix+'-y').value)||0];
+const plane=(id,max,{interactive=false,treasure=false,quadrants=true,axisOnly=false,unitScale=1}={})=>{
  const svg=$(id);let state={points:[],path:[],showQuads:quadrants},size=360,c=180,u=26,callback=null,moving=false;
  const sx=x=>c+x*u, sy=y=>c-y*u;
  const attrs=(p,label='P')=>({p,label});
@@ -425,7 +500,7 @@ const plane=(id,max,{interactive=false,treasure=false,quadrants=true,axisOnly=fa
   let h='<rect x="'+l+'" y="'+t+'" width="'+(r-l)+'" height="'+(b-t)+'" rx="5" fill="'+(treasure?'#f7f0d7':'#fcfdff')+'"/>';
   if(state.showQuads){[[c,t,0],[l,t,1],[l,c,2],[c,c,3]].forEach(([x,y,i])=>h+='<rect x="'+x+'" y="'+y+'" width="'+(c-l)+'" height="'+(c-l)+'" fill="'+fills[i]+'"/>')}
   for(let i=-max;i<=max;i++){let x=sx(i),y=sy(i);h+='<path d="M'+x+' '+t+' V'+b+' M'+l+' '+y+' H'+r+'" stroke="#bacbd4" stroke-width=".65" opacity=".73"/>';
-   if(i!==0){h+='<path d="M'+x+' '+(c-3)+' V'+(c+3)+' M'+(c-3)+' '+y+' H'+(c+3)+'" stroke="#142f43" stroke-width="1"/>';if(max<=5||i%2===0||size>=380)h+='<text x="'+x+'" y="'+(c+16)+'" text-anchor="middle" font-size="12" fill="#354d5d">'+fmt(i)+'</text><text x="'+(c-7)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#354d5d">'+fmt(i)+'</text>'}
+   if(i!==0){h+='<path d="M'+x+' '+(c-3)+' V'+(c+3)+' M'+(c-3)+' '+y+' H'+(c+3)+'" stroke="#142f43" stroke-width="1"/>';if(max<=5||i%2===0||size>=380)h+='<text x="'+x+'" y="'+(c+16)+'" text-anchor="middle" font-size="12" fill="#354d5d">'+fmt(i*unitScale)+'</text><text x="'+(c-7)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#354d5d">'+fmt(i*unitScale)+'</text>'}
   }
   h+='<path d="M'+(l-9)+' '+c+' H'+(r+13)+' M'+c+' '+(b+9)+' V'+(t-13)+'" stroke="#142f43" stroke-width="2" fill="none"/><path d="M'+(r+6)+' '+(c-5)+' L'+(r+13)+' '+c+' L'+(r+6)+' '+(c+5)+' M'+(c-5)+' '+(t-6)+' L'+c+' '+(t-13)+' L'+(c+5)+' '+(t-6)+'" stroke="#142f43" stroke-width="2" fill="none"/>';
   h+='<text x="'+(r+17)+'" y="'+(c-9)+'" font-size="17" font-weight="800" fill="#142f43">X</text><text x="'+(c+10)+'" y="'+(t-14)+'" font-size="17" font-weight="800" fill="#142f43">Y</text><text x="'+(c+7)+'" y="'+(c+16)+'" font-size="12" fill="#354d5d">0</text>';
@@ -440,7 +515,7 @@ const plane=(id,max,{interactive=false,treasure=false,quadrants=true,axisOnly=fa
   for(const pt of state.points){const [x,y]=pt.p,px=sx(x),py=sy(y),pc=pt.c||color(pt.p),label=pt.label||'P',anchor=x>=max-1?'end':'start',lx=px+(anchor==='end'?-9:9),ly=py<t+21?py+19:py-10;
     if(pt.ring){h+='<rect x="'+(px-8)+'" y="'+(py-8)+'" width="16" height="16" rx="3" fill="white" stroke="'+pc+'" stroke-width="2.3"/>'}
     else {if(pt.active)h+='<circle cx="'+px+'" cy="'+py+'" r="12" fill="'+pc+'" opacity=".2"/>';h+='<circle cx="'+px+'" cy="'+py+'" r="5.8" fill="'+pc+'" stroke="white" stroke-width="1.5"/>'}
-    if(!pt.noLabel)h+='<text x="'+lx+'" y="'+ly+'" text-anchor="'+anchor+'" class="plotlabel" font-size="12">'+label+(pt.hidePair?'':pair(pt.p))+'</text>';
+    if(!pt.noLabel)h+='<text x="'+lx+'" y="'+ly+'" text-anchor="'+anchor+'" class="plotlabel" font-size="12">'+label+(pt.hidePair?'':pair(pt.p.map(v=>v*unitScale)))+'</text>';
   }
   svg.innerHTML=h;
  };
@@ -456,32 +531,160 @@ const goto=i=>{current=Math.max(0,Math.min(12,i));if(current<8)lastClass=current
 all('[data-nav]').forEach(b=>b.onclick=()=>goto(+b.dataset.nav));$('prev').onclick=()=>goto(current-1);$('next').onclick=()=>goto(current+1);$('practice-link').onclick=()=>goto(6);$('tutor-link').onclick=()=>goto(8);$('tutor-nav').onclick=()=>goto(8);$('tu-return').onclick=()=>goto(lastClass);
 let t=[0,0],found=false;
 const tg=plane('treasure',8,{interactive:true,treasure:true,quadrants:false});graphs.push(tg);
-const setT=p=>{t=p;found=false;tg.set({points:[point(t,'P',{active:true,c:'#087d81'})],found:false,path:[[0,0],[p[0],0],p]});$('t-pos').textContent=pair(t)};
-tg.on(setT);setT(t);all('[data-move]').forEach(b=>b.onclick=()=>{const d=b.dataset.move.split(',').map(Number);setT([clamp(t[0]+d[0],8),clamp(t[1]+d[1],8)])});
+const setT=p=>{t=p;found=false;tg.set({points:[point(t,'P',{active:true,c:'#087d81'})],found:false,path:[[0,0],[p[0],0],p]});$('t-pos').textContent=pair(t);pointInput($('t-x'),$('t-y'),t)};
+tg.on(setT);controls($('t-x'),$('t-y'),setT,8);setT(t);all('[data-move]').forEach(b=>b.onclick=()=>{const d=b.dataset.move.split(',').map(Number);setT([clamp(t[0]+d[0],8),clamp(t[1]+d[1],8)])});
 $('t-reset').onclick=()=>{setT([0,0]);feedback($('t-feedback'),'Has regresado al campamento.')};
 $('t-check').onclick=()=>{if(same(t,[7,-2])){found=true;tg.set({found:true});feedback($('t-feedback'),'¡Encontraste el tesoro! Su posición es (7, −2). Necesitamos la posición horizontal y vertical.','good')}else{feedback($('t-feedback'),'Aún no está aquí. Revisa la pista: desde (0, 0), siete a la derecha y dos hacia abajo.','bad')}};
 all('[data-predict]').forEach(b=>b.onclick=()=>{all('[data-predict]').forEach(a=>a.classList.toggle('selected',a===b));feedback($('predict-feedback'),b.dataset.predict==='no'?'¡Exacto! También necesitamos saber cuánto subir o bajar.':'Piensa: hay muchas posiciones con el mismo desplazamiento horizontal.',b.dataset.predict==='no'?'good':'bad')});
 const cg=plane('coordinate',5,{interactive:true,quadrants:false}),qg=plane('quadrant',5,{interactive:true,quadrants:true});graphs.push(cg,qg);
 const setC=p=>{cg.set({points:[point(p,'P',{active:true,c:'#087d81'})],path:[[0,0],[p[0],0],p]});pointInput($('c-x'),$('c-y'),p);$('c-pos').textContent=pair(p);$('c-location').textContent=name(quadrant(p));$('c-description').textContent='Desde el origen: '+dir(p[0],'x')+'; luego '+dir(p[1],'y')+'.'};
-cg.on(setC);controls($('c-x'),$('c-y'),setC,5);$('c-reset').onclick=()=>setC([0,0]);setC([3,2]);
+cg.on(setC);controls($('c-x'),$('c-y'),setC,5);$('c-reset').onclick=()=>setC([0,0]);setC([3,2]);bindDirections('c',()=>readPair('c'),setC,5);
 const setQ=p=>{qg.set({points:[point(p,'P',{active:true})],path:[[0,0],[p[0],0],p]});pointInput($('q-x'),$('q-y'),p);$('q-pos').textContent=pair(p);$('q-location').textContent=name(quadrant(p));$('q-location').style.color=color(p);$('q-sign').textContent='Signo de x: '+sign(p[0])+'  ·  Signo de y: '+sign(p[1])};
-qg.on(setQ);controls($('q-x'),$('q-y'),setQ,5);$('q-reset').onclick=()=>setQ([0,0]);setQ([-2,3]);
+qg.on(setQ);controls($('q-x'),$('q-y'),setQ,5);$('q-reset').onclick=()=>setQ([0,0]);setQ([-2,3]);bindDirections('q',()=>readPair('q'),setQ,5);
 const lg=plane('locate',5);graphs.push(lg);let lp=[4,3],ls=0;
-const renderL=()=>{const p=ls===0?[0,0]:ls===1?[lp[0],0]:lp;lg.set({points:[point(p,ls===2?'A':'P',{active:true})],path:ls===0?[]:ls===1?[[0,0],[lp[0],0]]:[[0,0],[lp[0],0],lp]});$('l-target').textContent='A'+pair(lp);pointInput($('l-x'),$('l-y'),lp);$('l-text').textContent=ls===0?'Comienza en el origen (0, 0).':ls===1?'Desplazamiento horizontal: '+dir(lp[0],'x')+'.': 'Desplazamiento vertical: '+dir(lp[1],'y')+'. Llegaste a '+name(quadrant(lp))+'.';$('l-next').disabled=ls===2;$('l-next').textContent=ls===2?'Punto localizado':'Siguiente paso';};
-const setL=p=>{lp=p;ls=0;renderL()};controls($('l-x'),$('l-y'),setL,5);$('l-reset').onclick=()=>{ls=0;renderL()};$('l-next').onclick=()=>{ls=Math.min(ls+1,2);renderL()};renderL();
+const lUnits=v=>Math.abs(v)+' '+(Math.abs(v)===1?'unidad':'unidades');
+const renderL=()=>{
+ const [x,y]=lp,p=ls===0?[0,0]:ls===1?[x,0]:lp,label='A'+pair(lp),q=quadrant(lp);
+ lg.set({points:[point(p,ls===2?'A':'P',{active:true})],path:ls===0?[]:ls===1?[[0,0],[x,0]]:[[0,0],[x,0],lp]});
+ $('l-target').textContent=label;pointInput($('l-x'),$('l-y'),lp);
+ ['l-origin','l-step-x','l-step-y'].forEach((id,i)=>{if(i===ls)$(id).setAttribute('aria-current','step');else $(id).removeAttribute('aria-current')});
+ $('l-result').hidden=ls<2;
+ $('l-step-x-text').textContent=x===0?'Desde el origen, permanece en la misma posición horizontal (x = 0).':'Desde el origen, avanza '+lUnits(x)+' hacia '+(x>0?'la derecha.':'la izquierda.');
+ $('l-step-y-text').textContent=y===0?'No hay desplazamiento vertical (y = 0). Marca '+label+'.':(y>0?'Sube ':'Baja ')+lUnits(y)+' y marca '+label+'.';
+ const location=q==='O'?'coincide con el origen.':q==='X'||q==='Y'?'está sobre el eje '+q+' y no pertenece a ningún cuadrante.':'pertenece al cuadrante '+q+'.';
+ $('l-result-text').textContent=label+' '+location;
+ $('l-result').style.color=color(lp);
+ $('l-next').disabled=ls===2;$('l-next').textContent=ls===2?'Punto localizado':'Siguiente paso';
+};
+const setL=p=>{lp=p;ls=0;renderL()};controls($('l-x'),$('l-y'),setL,5);$('l-reset').onclick=()=>{ls=0;renderL()};$('l-next').onclick=()=>{ls=Math.min(ls+1,2);renderL()};renderL();bindDirections('l',()=>readPair('l'),setL,5);
 const examples=[
- {title:'Localizar un punto',question:'Localice el punto A(4, 3).',p:[4,3],label:'A',steps:['Desde el origen, avanza 4 unidades hacia la derecha.','Sube 3 unidades y marca A(4, 3).'],answer:'A(4, 3) está en el cuadrante I.'},
+ {title:'Localizar un punto',question:'Localice el punto A(2, 5).',p:[2,5],label:'A',steps:['Desde el origen, avanza 2 unidades hacia la derecha.','Sube 5 unidades y marca A(2, 5).'],answer:'A(2, 5) está en el cuadrante I.'},
  {title:'Identificar coordenadas',question:'Un punto está 5 unidades a la izquierda del origen y 2 unidades arriba. Determine sus coordenadas.',p:[-5,2],label:'P',steps:['Izquierda significa x = −5.','Arriba significa y = 2.'],answer:'Las coordenadas son (−5, 2).'},
  {title:'Determinar el cuadrante',question:'¿En qué cuadrante se encuentra (−3, −4)?',p:[-3,-4],label:'P',steps:['La coordenada x es negativa.','La coordenada y también es negativa.'],answer:'(−3, −4) pertenece al cuadrante III.'},
  {title:'Aplicación en un mapa',question:'Un tesoro está en (7, −2). ¿Qué movimientos debemos realizar desde el origen?',p:[7,-2],label:'T',steps:['Como x = 7, avanza 7 unidades a la derecha.','Como y = −2, baja 2 unidades.'],answer:'Siete unidades a la derecha y dos abajo.'},
  {title:'Identificar varios cuadrantes',question:'Determine los cuadrantes de A(4, 2), B(−5, 3), C(−2, −4) y D(3, −1).',points:[[4,2],[-5,3],[-2,-4],[3,-1]],steps:['A: (+,+) → I.','B: (−,+) → II.','C: (−,−) → III.','D: (+,−) → IV.'],answer:'Los puntos A, B, C y D pertenecen respectivamente a I, II, III y IV.'}];
-const eg=plane('example',8);graphs.push(eg);let ex=0,es=0;
+// Resolved examples: independent manipulation and optional worked solution.
+const eg=plane('example',8,{interactive:true});graphs.push(eg);
+let ex=0,es=0,exPos=[0,0],exPick=0,exDone=new Set(),exCorrect=false,exView='explore';
 $('ex-tabs').innerHTML=examples.map((_,i)=>'<button data-example="'+i+'">Ej. '+(i+1)+'</button>').join('');
-const renderE=()=>{const e=examples[ex];all('[data-example]').forEach((b,i)=>b.classList.toggle('selected',i===ex));$('ex-title').textContent=e.title;$('ex-question').textContent=e.question;$('ex-steps').innerHTML=e.steps.slice(0,es).map((s,i)=>'<div class="step"><strong>Paso '+(i+1)+'</strong><br>'+s+'</div>').join('');$('ex-next').disabled=es>=e.steps.length;$('ex-next').textContent=es===0?'Mostrar primer paso':es>=e.steps.length?'Solución completa':'Mostrar siguiente paso';$('ex-answer').textContent=es>=e.steps.length?e.answer:'';let pts=es===0?[point([0,0],'P',{active:true,c:'#087d81'})]:[],route=[];if(e.points&&es>0){pts=e.points.slice(0,es).map((p,i)=>point(p,'ABCD'[i]))}else if(es>0){const p=es===1?[e.p[0],0]:e.p;pts=[point(p,es===1?'P':e.label)];route=es===1?[[0,0],p]:[[0,0],[e.p[0],0],p]}eg.set({points:pts,path:route})};
-all('[data-example]').forEach(b=>b.onclick=()=>{ex=+b.dataset.example;es=0;renderE()});$('ex-next').onclick=()=>{es=Math.min(es+1,examples[ex].steps.length);renderE()};$('ex-reset').onclick=()=>{es=0;renderE()};renderE();
-const bins=[[4,3],[-3,4],[-4,-2],[3,-4]],wg=plane('warehouse',5,{interactive:true});graphs.push(wg);let wp=[0,0];
-const setW=p=>{wp=p;wg.set({points:[...bins.map((a,i)=>point(a,'ABCD'[i],{ring:true,hidePair:true})),point(p,'P',{active:true,c:'#087d81'})],path:[[0,0],[p[0],0],p]});pointInput($('w-x'),$('w-y'),p)};
-wg.on(setW);controls($('w-x'),$('w-y'),setW,5);$('w-reset').onclick=()=>{setW([0,0]);feedback($('w-feedback'),'')};$('w-select').onchange=()=>{setW([0,0]);feedback($('w-feedback'),'')};$('w-check').onclick=()=>{let k=+$('w-select').value,p=bins[k];feedback($('w-feedback'),same(wp,p)?'¡Producto localizado! Desde la recepción: '+dir(p[0],'x')+' y '+dir(p[1],'y')+'.':'Revisa la orden. Tu ubicación es '+pair(wp)+'; el estante solicitado está en '+pair(p)+'.',same(wp,p)?'good':'bad')};setW(wp);
+const exNeedsQuadrant=()=>ex===2||ex===4;
+const exTarget=()=>examples[ex].points?examples[ex].points[exPick]:examples[ex].p;
+const renderE=()=>{
+ const e=examples[ex],multi=Boolean(e.points),solution=exView==='solution';
+ all('[data-example]').forEach((b,i)=>{b.classList.toggle('selected',i===ex);if(i===ex)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ $('ex-title').textContent=e.title;$('ex-question').textContent=e.question;
+ $('ex-multiple').hidden=!multi;$('ex-quadrant').hidden=!exNeedsQuadrant();
+ $('ex-pick').value=String(exPick);$('ex-progress').textContent=exDone.size+' de 4 puntos identificados';
+ $('ex-position').textContent=pair(exPos);pointInput($('ex-x'),$('ex-y'),exPos);
+ $('ex-steps').innerHTML=e.steps.slice(0,es).map((s,i)=>'<div class="step"><strong>Paso '+(i+1)+'</strong><br>'+s+'</div>').join('');
+ $('ex-next').disabled=solution&&es>=e.steps.length;
+ $('ex-next').textContent=es===0?'Mostrar primer paso':es>=e.steps.length?(solution?'Solución completa':'Volver a ver solución'):'Mostrar siguiente paso';
+ $('ex-explore').hidden=!solution;
+ $('ex-answer').textContent=es>=e.steps.length?e.answer:'';
+ $('ex-note').textContent=solution?'Solución paso a paso. Puedes volver a explorar tu punto usando las flechas o arrastrándolo.':'Arrastra el punto P, usa las flechas o escribe sus coordenadas.'+(multi?' Los puntos verificados permanecerán en la gráfica.':'');
+ let pts=[],route=[];
+ if(solution){
+  if(multi){pts=e.points.slice(0,es).map((p,i)=>point(p,'ABCD'[i]));}
+  else{const p=es===1?[e.p[0],0]:e.p;pts=[point(p,es===1?'P':e.label)];route=es===1?[[0,0],p]:[[0,0],[e.p[0],0],p]}
+ }else{
+  if(multi)pts=[...exDone].filter(i=>!same(e.points[i],exPos)).map(i=>point(e.points[i],'ABCD'[i],{hidePair:true}));
+  const placed=multi?[...exDone].find(i=>same(e.points[i],exPos)):undefined;
+  const label=placed!==undefined?'ABCD'[placed]:exCorrect?(multi?'ABCD'[exPick]:e.label):'P';
+  pts.push(point(exPos,label,{active:true,c:'#087d81',hidePair:placed!==undefined}));route=[[0,0],[exPos[0],0],exPos];
+ }
+ eg.set({points:pts,path:route});
+};
+const setE=p=>{exPos=p;exCorrect=false;exView='explore';feedback($('ex-feedback'),'');renderE()};
+const exInit=i=>{ex=i;es=0;exPick=0;exDone.clear();$('ex-choice').value='';setE([0,0])};
+all('[data-example]').forEach(b=>b.onclick=()=>exInit(+b.dataset.example));
+eg.on(setE);controls($('ex-x'),$('ex-y'),setE,8);bindDirections('ex',()=>readPair('ex'),setE,8);
+$('ex-pick').onchange=()=>{exPick=Number($('ex-pick').value);$('ex-choice').value='';setE([0,0])};
+$('ex-choice').onchange=()=>{exCorrect=false;feedback($('ex-feedback'),'');exView='explore';renderE()};
+$('ex-check').onclick=()=>{
+ exView='explore';const p=exTarget(),choice=$('ex-choice').value;
+ exCorrect=false;renderE();
+ if(!same(exPos,p)){feedback($('ex-feedback'),'Todavía no. Tu punto está en '+pair(exPos)+'. Revisa primero el desplazamiento en X y después en Y.','bad');return}
+ if(exNeedsQuadrant()&&choice!==quadrant(p)){feedback($('ex-feedback'),!choice?'La ubicación es correcta. Ahora selecciona el cuadrante.':'La ubicación es correcta. Observa los signos de x e y y revisa el cuadrante.','bad');return}
+ exCorrect=true;if(ex===4)exDone.add(exPick);renderE();
+ const n=exDone.size,extra=ex===4?(n===4?' ¡Has identificado los cuatro puntos!':' Selecciona otro punto y continúa.'):'';
+ feedback($('ex-feedback'),'¡Correcto! '+pair(p)+' está en '+name(quadrant(p))+'.'+extra,'good');
+};
+$('ex-next').onclick=()=>{exView='solution';es=Math.min(es+(es<examples[ex].steps.length?1:0),examples[ex].steps.length);renderE()};
+$('ex-explore').onclick=()=>{exView='explore';renderE()};
+$('ex-reset').onclick=()=>{es=0;$('ex-choice').value='';setE([0,0])};
+exInit(0);
+// Aplicación a negocios: cada par confirmado se dibuja automáticamente.
+const ciData=[[10,5],[20,10],[30,5],[10,0],[20,15]],ciNames='ABCDE';
+const ciGraph=plane('cinema',7,{interactive:true,unitScale:5});graphs.push(ciGraph);
+let ciPos=[0,0],ciDone=new Set(),ciExploring=false;
+const ciFields=()=>ciData.map((_,i)=>$('ci-pair-'+i));
+const ciPairRead=value=>{
+ let v=String(value).trim().replace(/−/g,'-');
+ if(v.startsWith('(')&&v.endsWith(')'))v=v.slice(1,-1).trim();
+ const m=v.match(/^([+-]?\d+)\s*[,;]\s*([+-]?\d+)$/);
+ return m?[Number(m[1]),Number(m[2])]:null;
+};
+const ciRender=()=>{
+ const coins=ciPos.map(v=>v*5),revealP=ciExploring||ciDone.size===0;
+ const indexes=[...ciDone].sort((a,b)=>a-b);
+ const plotted=indexes.map(i=>point(ciData[i].map(v=>v/5),ciNames[i],{hidePair:true,active:ciExploring&&same(ciData[i],coins)}));
+ if(revealP&&!indexes.some(i=>same(ciData[i],coins)))plotted.push(point(ciPos,'P',{active:true,c:'#087d81'}));
+ ciGraph.set({points:plotted,path:ciExploring?[[0,0],[ciPos[0],0],ciPos]:[]});
+ pointInput($('ci-x'),$('ci-y'),coins);
+ $('ci-position').textContent=pair(coins);
+ $('ci-progress').textContent=ciDone.size+' de 5 clientes representados';
+ $('ci-plotted').textContent=indexes.length?indexes.map(i=>ciNames[i]+pair(ciData[i])).join(' · '):'Completa los pares ordenados para visualizar los puntos.';
+ $('ci-interpret').hidden=ciDone.size!==ciData.length;
+};
+const ciStatus=(showIncomplete=false)=>{
+ const n=ciDone.size;
+ if(n===5){feedback($('ci-table-feedback'),'¡Muy bien! Los cinco pares ordenados están representados. Ahora interpreta la gráfica.','good');return}
+ feedback($('ci-table-feedback'),n+' de 5 pares correctos.'+(showIncomplete?' Revisa las filas señaladas y vuelve a verificar.':' Completa o verifica los pares restantes.'),showIncomplete?'bad':'');
+};
+const ciValidateRow=i=>{
+ const el=$('ci-pair-'+i),val=String(el.value).trim(),p=ciPairRead(val),ok=p&&same(p,ciData[i]),row=$('ci-row-'+i);
+ if(ok){ciDone.add(i);el.removeAttribute('aria-invalid')}
+ else{ciDone.delete(i);el.setAttribute('aria-invalid','true')}
+ row.className='row-result '+(ok?'good':'bad');
+ row.textContent=ok?'Correcto':!val?'Completa el par':!p?'Escribe (x, y)':same(p,[ciData[i][1],ciData[i][0]])?'Revisa el orden: entradas, refrescos.':'Revisa los gastos de este cliente.';
+ return Boolean(ok);
+};
+const ciVerifyOne=i=>{const ok=ciValidateRow(i);ciRender();ciStatus(!ok)};
+ciFields().forEach((el,i)=>{
+ el.addEventListener('input',()=>{ciDone.delete(i);el.removeAttribute('aria-invalid');$('ci-row-'+i).textContent='';$('ci-row-'+i).className='row-result';ciRender();ciStatus()});
+ el.addEventListener('change',()=>ciVerifyOne(i));
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ciVerifyOne(i)}});
+});
+$('ci-table-check').onclick=()=>{ciFields().forEach((_,i)=>ciValidateRow(i));ciRender();ciStatus(ciDone.size<5)};
+const ciSet=p=>{ciPos=p;feedback($('ci-feedback'),'');ciRender()};
+const ciReadInputs=()=>{const values=['ci-x','ci-y'].map(id=>String($(id).value).trim());if(values.some(v=>v===''))return null;const p=values.map(Number);return p.every(v=>Number.isFinite(v)&&v%5===0&&Math.abs(v)<=35)?p.map(v=>v/5):null};
+const ciToggleExplore=open=>{
+ ciExploring=open;$('ci-explore').hidden=!open;$('ci-explore-toggle').setAttribute('aria-expanded',String(open));$('ci-explore-toggle').textContent=open?'Cerrar exploración':'Explorar el plano (opcional)';
+ $('cinema').style.cursor=open?'crosshair':'default';
+ ciSet([0,0]);
+};
+$('ci-explore-toggle').onclick=()=>ciToggleExplore(!ciExploring);
+ciGraph.on(p=>{if(ciExploring)ciSet(p)});
+for(const id of ['ci-x','ci-y'])$(id).addEventListener('change',()=>{if(!ciExploring)return;const p=ciReadInputs();if(p)ciSet(p);else feedback($('ci-feedback'),'Escribe múltiplos de 5 entre −35 y 35 en ambos campos.','bad')});
+bindDirections('ci',()=>ciPos,ciSet,7,()=>ciExploring);
+$('ci-reset').onclick=()=>ciSet([0,0]);
+const ciAnswers=['a','b','c'];
+const ciHints=['Revisa cuáles clientes tienen ambas coordenadas positivas.','Si el gasto en refrescos es cero, ¿qué coordenada es cero?','Recuerda que la primera coordenada representa el gasto en entradas y la segunda en refrescos.'];
+$('ci-interpret-check').onclick=()=>{
+ if(ciDone.size!==5)return;
+ let correct=0;
+ ciAnswers.forEach((answer,i)=>{const v=$('ci-q'+(i+1)).value,ok=v===answer;if(ok)correct++;feedback($('ci-a'+(i+1)),ok?'¡Correcto!':!v?'Selecciona una respuesta.':ciHints[i],ok?'good':'bad')});
+ feedback($('ci-interpret-feedback'),correct===3?'¡Excelente! Has representado e interpretado correctamente los datos del cine.':correct+' de 3 interpretaciones correctas. Puedes intentarlo de nuevo.',correct===3?'good':'bad');
+};
+for(let i=1;i<=3;i++)$('ci-q'+i).onchange=()=>{feedback($('ci-a'+i),'');feedback($('ci-interpret-feedback'),'')};
+$('ci-restart').onclick=()=>{
+ ciDone.clear();
+ ciFields().forEach((el,i)=>{el.value='';el.removeAttribute('aria-invalid');$('ci-row-'+i).textContent='';$('ci-row-'+i).className='row-result'});
+ for(let i=1;i<=3;i++){$('ci-q'+i).value='';feedback($('ci-a'+i),'')}
+ feedback($('ci-table-feedback'),'');feedback($('ci-interpret-feedback'),'');ciToggleExplore(false);
+};
+ciToggleExplore(false);
+
 const practice=[
  {title:'Localizar puntos',prompt:'Localice los siguientes puntos en el plano cartesiano:',mode:'locate',items:[[2,4],[-3,2],[-4,-1],[3,-3]]},
  {title:'Identificar cuadrantes',prompt:'Indique el cuadrante al que pertenece cada punto:',mode:'quad',items:[[5,1],[-2,4],[-3,-5],[4,-2]]},
@@ -506,10 +709,10 @@ $('pr-title').textContent=(pi===4?'Ejercicio complementario':'Ejercicio '+(pi+1)
 $('pr-enunciado').textContent=e.prompt;
 $('pr-list').innerHTML=istable||e.mode==='challenge'?'':e.mode==='locate'?'<strong>'+e.items.map(pair).join(' &nbsp; · &nbsp; ')+'</strong>':'<ol class="practice-prompt-list">'+e.items.map(p=>'<li>'+(isquad?pair(p):describe(p))+'</li>').join('')+'</ol>';
 $('pr-question').textContent=istable||e.mode==='challenge'?'':e.mode==='locate'?'Apartado '+(pj+1)+': localiza '+pair(a)+'.':isquad?'Apartado '+(pj+1)+': selecciona el cuadrante de '+pair(a)+'.':'Apartado '+(pj+1)+': escribe las coordenadas.';
-$('pr-note').textContent=istable?'Observa los cuatro puntos y completa la tabla.':isquad?'Observa el punto y selecciona su ubicación.':'Arrastra el punto P o escribe sus coordenadas.';
+$('pr-note').textContent=istable?'Observa los cuatro puntos y completa la tabla.':isquad?'Observa el punto y selecciona su ubicación.':'Arrastra el punto P, usa las flechas o escribe sus coordenadas.';
 $('pr-coordinate').hidden=isquad||istable;$('pr-quadrant').hidden=!isquad;$('pr-table').hidden=!istable;$('pr-items').hidden=istable||e.mode==='challenge';
 $('pr-check').textContent=istable?'Verificar tabla':'Verificar respuesta';
-$('pr-retry').textContent=isquad||istable?'Intentar nuevamente':'Regresar al origen (0,0)';
+$('pr-dpad').hidden=isquad||istable;$('pr-retry').hidden=!(isquad||istable);
 feedback($('pr-feedback'),'');renderItems();updatePlot();$('pr-next').disabled=pi===4&&pj===0;$('pr-next').textContent=istable?'Siguiente ejercicio →':'Siguiente apartado →'};
 pg.on(p=>{if(!['quad','table'].includes(practice[pi].mode)){pp=p;updatePlot()}});controls($('pr-x'),$('pr-y'),p=>{pp=p;updatePlot()},8);
 all('[data-pr]').forEach(b=>b.onclick=()=>{pi=+b.dataset.pr;pj=0;resetP()});all('[data-qchoice]').forEach(b=>b.onclick=()=>{choice=b.dataset.qchoice;all('[data-qchoice]').forEach(a=>a.classList.toggle('selected',a===b))});
@@ -519,11 +722,11 @@ if(e.mode==='table'){let n=0;tableFields().forEach((el,i)=>{let correct=el.value
 const ok=isquad?choice===quadrant(a):same(pp,a);if(isquad&&!choice){feedback($('pr-feedback'),'Selecciona una respuesta antes de verificar.','bad');return}if(ok){done.add(key());feedback($('pr-feedback'),'¡Correcto! '+pair(a)+' se encuentra en '+name(quadrant(a))+'.','good');renderItems()}else{feedback($('pr-feedback'),isquad?'Aún no. Observa los signos de x e y y compáralos con la región del plano.':'Aún no. Tu punto es '+pair(pp)+'. Revisa primero la posición horizontal y después la vertical.','bad')}};
 $('pr-hint').onclick=()=>{let e=practice[pi],a=e.items[pj];feedback($('pr-feedback'),e.mode==='table'?'Pista: clasifica los signos de x e y de cada fila: (+,+) → I; (−,+) → II; (−,−) → III; (+,−) → IV.':e.mode==='quad'?'Pista: x tiene signo '+sign(a[0])+' e y tiene signo '+sign(a[1])+'.':e.mode==='challenge'?'Pista: misma posición horizontal significa x = 0; sur significa y negativa.':'Pista: primero '+dir(a[0],'x')+'; luego '+dir(a[1],'y')+'.')};
 $('pr-solution').onclick=()=>{let e=practice[pi],a=e.items[pj];if(e.mode==='table'){tableFields().forEach((el,i)=>{el.value=quadrant(e.items[i]);$('table-result-'+i).textContent='Solución';$('table-result-'+i).className='row-result'});feedback($('pr-feedback'),'Solución: '+e.items.map(p=>pair(p)+' → '+quadrant(p)).join('; ')+'.');return}feedback($('pr-feedback'),'Solución: '+pair(a)+' pertenece a '+name(quadrant(a))+'. Desde el origen: '+dir(a[0],'x')+'; luego '+dir(a[1],'y')+'.');if(e.mode!=='quad'){pp=a.slice();updatePlot()}else{choice=quadrant(a);all('[data-qchoice]').forEach(b=>b.classList.toggle('selected',b.dataset.qchoice===choice))}};
-$('pr-retry').onclick=()=>{if(practice[pi].mode==='table')clearTable();resetP()};$('pr-next').onclick=()=>{if(practice[pi].mode!=='table'&&pj<practice[pi].items.length-1)pj++;else if(pi<4){pi++;pj=0}resetP()};resetP();
+$('pr-retry').onclick=()=>{if(practice[pi].mode==='table')clearTable();resetP()};$('pr-reset').onclick=()=>resetP();bindDirections('pr',()=>pp,p=>{pp=p;updatePlot()},8,()=>!['quad','table'].includes(practice[pi].mode));$('pr-next').onclick=()=>{if(practice[pi].mode!=='table'&&pj<practice[pi].items.length-1)pj++;else if(pi<4){pi++;pj=0}resetP()};resetP();
 const sg=plane('summary',5,{interactive:true});graphs.push(sg);
 const summaryRefs=[[3,2],[-3,3],[-3,-2],[3,-2]];
 const setS=p=>{sg.set({points:[...summaryRefs.filter(a=>!same(a,p)).map(a=>point(a,'ABCD'[summaryRefs.indexOf(a)])),point(p,'P',{active:true,c:'#087d81'})]});pointInput($('s-x'),$('s-y'),p);$('s-pos').textContent='P'+pair(p)+' · '+name(quadrant(p))};
-sg.on(setS);controls($('s-x'),$('s-y'),setS,5);$('s-reset').onclick=()=>setS([0,0]);setS([0,0]);$('summary-review').onclick=()=>goto(6);
+sg.on(setS);controls($('s-x'),$('s-y'),setS,5);$('s-reset').onclick=()=>setS([0,0]);setS([0,0]);bindDirections('s',()=>readPair('s'),setS,5);$('summary-review').onclick=()=>goto(6);
 // Tutor guiado: banco de contenidos y motor de interacción reutilizable.
 const tuOptions={axes:[['X','Eje X'],['Y','Eje Y'],['O','Origen']],quad:[['I','Cuadrante I'],['II','Cuadrante II'],['III','Cuadrante III'],['IV','Cuadrante IV']],place:[['X','Eje X'],['Y','Eje Y'],['O','Origen'],['Q','Un cuadrante']]};
 const tuChoice=(prompt,answer,options,hints,steps,plot=null,error='Revisa la característica que distingue cada opción. ¿Qué observas en el plano?')=>({mode:'choice',prompt,answer,options,hints,steps,plot,error});
