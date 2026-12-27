@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es-PR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142f43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../clase14/icon-192.png">
+<title>Clase 1 · Sistema de coordenadas cartesianas · MECU 3031</title>
+<style>
+#amecu-preview{--navy:#142f43;--teal:#087d81;--bg:#f2f6fa;--ink:#142f43;--muted:#526b7a;--line:#dce6ec;--paper:#fff;--green:#167447;--blue:#215fc1;--orange:#a95b08;--violet:#7a3fb2;font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);border-radius:14px;overflow:hidden;font-size:15px;line-height:1.5;text-align:left}
+#amecu-preview *{box-sizing:border-box}
+#amecu-preview [hidden]{display:none!important}
+#amecu-preview h1,#amecu-preview h2,#amecu-preview h3,#amecu-preview p{margin:0}
+#amecu-preview h1{font-size:clamp(24px,4vw,34px);line-height:1.16;letter-spacing:-.035em;font-weight:750}
+#amecu-preview h2{font-size:clamp(21px,3vw,27px);line-height:1.2;letter-spacing:-.025em}
+#amecu-preview h3{font-size:16px;font-weight:750;line-height:1.25}
+#amecu-preview p,#amecu-preview li{line-height:1.55}
+#amecu-preview button,#amecu-preview input,#amecu-preview select{font:inherit;max-width:100%}
+#amecu-preview button{cursor:pointer;min-height:42px;border:1px solid #cbdce3;border-radius:8px;background:white;color:var(--ink);padding:8px 13px;font-weight:650;text-align:center}
+#amecu-preview button:hover{background:#edf7f7}
+#amecu-preview button:focus-visible,#amecu-preview input:focus-visible,#amecu-preview select:focus-visible{outline:3px solid #2b91cf;outline-offset:3px}
+#amecu-preview button:disabled{opacity:.45;cursor:default}
+#amecu-preview button.primary{background:var(--teal);border-color:var(--teal);color:white}
+#amecu-preview button.primary:hover{background:#06696c}
+#amecu-preview button.selected,#amecu-preview button[aria-current="step"]{color:#fff;background:var(--navy);border-color:var(--navy)}
+#amecu-preview .univ{background:var(--navy);color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#amecu-preview .univ small{font-size:12px;font-weight:700;letter-spacing:.04em}
+#amecu-preview .brand{border-left:1px solid #527083;padding-left:20px}
+#amecu-preview .brand strong{font-size:21px;display:block}
+#amecu-preview .brand span{display:block;font-size:13px;color:#c8dee7}
+#amecu-preview .titlebar{padding:22px 24px 17px;background:white;border-bottom:1px solid var(--line)}
+#amecu-preview .eyebrow{color:#087578;font-size:12px;font-weight:800;letter-spacing:.065em;text-transform:uppercase;margin-bottom:6px}
+#amecu-preview .titlebar p{color:var(--muted);margin-top:8px;font-size:14px}
+#amecu-preview .title-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:8px}
+#amecu-preview .title-actions p{margin:0}
+#amecu-preview .practice-table{width:100%;border-collapse:collapse;table-layout:fixed}
+#amecu-preview .practice-table th,#amecu-preview .practice-table td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);vertical-align:middle}
+#amecu-preview .practice-table th:first-child{width:40%}
+#amecu-preview .practice-table td select{width:100%;min-width:0}
+#amecu-preview .practice-table .row-result{display:block;font-size:12px;margin-top:4px;font-weight:650}
+#amecu-preview .practice-table .row-result.good{color:#166535}
+#amecu-preview .practice-table .row-result.bad{color:#904808}
+#amecu-preview .practice-prompt-list{padding-left:23px;margin:0;display:grid;gap:4px}
+#amecu-preview .shell{display:grid;grid-template-columns:218px minmax(0,1fr);gap:16px;padding:16px}
+#amecu-preview .nav{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;height:max-content;display:flex;flex-direction:column;gap:6px}
+#amecu-preview .navheading{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;margin:4px 2px;color:var(--muted)}
+#amecu-preview .nav button{text-align:left;font-weight:600;font-size:13px;display:flex;align-items:center;gap:8px;padding:8px;min-height:44px;border-color:transparent;background:transparent}
+#amecu-preview .nav button[aria-current="step"]{background:var(--navy);color:white}
+#amecu-preview .nav button:hover:not([aria-current="step"]){background:#edf4f6}
+#amecu-preview .nav .num{font-weight:800;font-variant-numeric:tabular-nums;min-width:20px}
+#amecu-preview .main{min-width:0;display:grid;gap:13px}
+#amecu-preview .panel{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.2vw,24px);min-width:0;display:grid;gap:15px}
+#amecu-preview .sectionhead{display:grid;gap:5px}
+#amecu-preview .sectionhead p{color:var(--muted)}
+#amecu-preview .progress{height:5px;border-radius:10px;background:#dbe8ed;overflow:hidden;margin-bottom:7px}
+#amecu-preview .progress span{height:100%;display:block;background:#0b8d91;border-radius:10px;transition:width .2s}
+#amecu-preview .cols{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.9fr);gap:18px;align-items:start}
+#amecu-preview .stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+#amecu-preview .graph-shell{background:#fafcfd;border:1px solid var(--line);border-radius:10px;padding:5px;min-width:0}
+#amecu-preview .plane{display:block;width:100%;height:auto;overflow:visible;touch-action:none;user-select:none}
+#amecu-preview .plotlabel{font-weight:750;fill:#142f43;paint-order:stroke;stroke:white;stroke-width:3.7px;stroke-linejoin:round;pointer-events:none}
+#amecu-preview .graph-note{text-align:center;font-size:12px;color:var(--muted);padding:2px 3px 7px}
+#amecu-preview .live{background:#eff6f7;border:1px solid #d3e7e8;border-radius:9px;padding:13px;display:grid;gap:5px;min-width:0}
+#amecu-preview .large{font-weight:800;font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+#amecu-preview .muted{color:var(--muted);font-size:13px}
+#amecu-preview .label{font-weight:700;font-size:13px;color:var(--muted)}
+#amecu-preview .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#amecu-preview .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#amecu-preview .pair label{display:grid;gap:4px;font-size:13px;font-weight:700;min-width:0}
+#amecu-preview input[type=number],#amecu-preview select{min-height:44px;width:100%;border:1px solid #bfd2db;border-radius:7px;background:white;color:#142f43;padding:7px 9px}
+#amecu-preview .dpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:230px}
+#amecu-preview .dpad button{font-size:19px;padding:5px}
+#amecu-preview .dpad .centre{font-size:13px}
+#amecu-preview .callout{border-left:4px solid var(--teal);background:#eff7f7;padding:11px 13px;border-radius:0 8px 8px 0}
+#amecu-preview .callout p{margin-top:4px}
+#amecu-preview .feedback{padding:10px 12px;border-radius:8px;background:#edf4f8;color:#20394b;border:1px solid #dce6ec;min-height:43px;overflow-wrap:anywhere}
+#amecu-preview .feedback.good{background:#e8f6ed;color:#145c36;border-color:#bce1c9}
+#amecu-preview .feedback.bad{background:#fff4e7;color:#87420b;border-color:#f0d4b6}
+#amecu-preview .feedback:empty{display:none}
+#amecu-preview .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#amecu-preview .qcell{border-radius:8px;padding:10px;display:grid;gap:2px;font-weight:700}
+#amecu-preview .qcell small{font-weight:600;font-size:12px}
+#amecu-preview .qi{color:#166535;background:#e4f5e9}
+#amecu-preview .qii{color:#1f51a1;background:#e4efff}
+#amecu-preview .qiii{color:#904808;background:#fff0db}
+#amecu-preview .qiv{color:#71329b;background:#f1e6fc}
+#amecu-preview .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#amecu-preview .choices button{font-size:14px;overflow-wrap:anywhere}
+#amecu-preview .list{padding-left:20px;margin:0;display:grid;gap:7px}
+#amecu-preview .step-list{display:grid;gap:8px}
+#amecu-preview .step{padding:10px 12px;border-radius:8px;background:#f3f6f8;border:1px solid #e0e8ec}
+#amecu-preview .step strong{color:var(--teal)}
+#amecu-preview .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 5px}
+#amecu-preview .foot span{font-size:12px;color:var(--muted)}
+#amecu-preview .exercise-tabs{display:flex;flex-wrap:wrap;gap:6px}
+#amecu-preview .exercise-tabs button{min-width:44px}
+#amecu-preview .item-nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#amecu-preview .item-nav button{min-width:40px;padding:7px 10px}
+#amecu-preview .item-nav button.correct{border-color:#69ab89;color:#166535;background:#e7f5eb}
+#amecu-preview .item-nav button.selected{background:var(--navy);color:white;border-color:var(--navy)}
+#amecu-preview .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#amecu-preview .summary>div{border:1px solid var(--line);border-radius:8px;padding:12px}
+#amecu-preview .summary strong{display:block;font-size:16px;color:#087578;margin-bottom:5px}
+#amecu-preview details{border:1px solid var(--line);border-radius:8px;padding:10px 13px;background:white}
+#amecu-preview summary{cursor:pointer;font-weight:700;color:#087578}
+#amecu-preview details .list{margin-top:10px}
+#amecu-preview .mapchip{font-size:13px;font-weight:700;color:#23604a;background:#e7f5e9;border-radius:6px;padding:5px 9px;display:inline-block;width:max-content}
+#amecu-preview .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted)}
+#amecu-preview .legend span{display:flex;gap:5px;align-items:center}
+#amecu-preview .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+@media(max-width:800px){#amecu-preview .shell{grid-template-columns:1fr}#amecu-preview .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#amecu-preview .navheading,#amecu-preview .nav .progress{grid-column:1/-1}}
+@media(max-width:570px){#amecu-preview .cols{grid-template-columns:1fr}#amecu-preview .univ,#amecu-preview .titlebar{padding:16px}#amecu-preview .brand{padding-left:0;border:none}#amecu-preview .shell{padding:9px;gap:9px}#amecu-preview .panel{padding:13px}#amecu-preview .nav{padding:8px}#amecu-preview .nav button{font-size:12px;padding:6px}#amecu-preview .summary{grid-template-columns:1fr}}
+</style>
+<style>
+html{background:#f2f6fa}body{margin:0;background:#f2f6fa}
+#amecu-preview{border-radius:0;min-height:100vh}
+#amecu-preview>header{background:#142f43;color:white;padding:24px max(20px,calc((100vw - 900px)/2))}
+#amecu-preview>header strong{font-size:23px}
+#amecu-preview .titlebar,#amecu-preview .shell{max-width:1120px;margin:0 auto}
+#amecu-preview .return-link{display:inline-block;color:#087578;font-weight:700;text-decoration:none;margin-bottom:12px;padding:7px 0;min-height:40px}
+#amecu-preview .return-link:hover{text-decoration:underline}
+#amecu-preview .return-link:focus-visible{outline:3px solid #2b91cf;outline-offset:3px}
+#amecu-preview button{min-height:44px}
+</style>
+</head>
+<body>
+<div id="amecu-preview">
+
+<header><div style="font-size:14px;font-weight:700;letter-spacing:.03em">UNIVERSIDAD DE PUERTO RICO<br>RECINTO DE RÍO PIEDRAS</div><div style="border-top:1px solid #527083;margin:12px 0"></div><strong>ƒ &nbsp; MECU 3031</strong><div style="font-size:17px">Métodos Cuantitativos</div><div style="font-size:14px;color:#c8dee7">Prof. Yency E. Choque</div></header>
+<div class="titlebar"><a class="return-link" href="../index.html">← Volver a mis clases</a><div class="eyebrow">AMECU · Unidad I — Álgebra lineal</div><h1>Clase 1. Sistema de coordenadas cartesianas</h1><div class="title-actions"><p>Descubre cómo localizar puntos y representar posiciones en el plano.</p><button class="primary" id="ac-practice-link">Práctica</button></div></div>
+<div class="shell">
+<aside class="nav" aria-label="Secciones de la clase"><div class="navheading"><span>Contenido</span><span id="ac-progress-txt">1 de 8</span></div><div class="progress"><span id="ac-progress" style="width:12.5%"></span></div><div id="ac-nav" style="display:contents"></div></aside>
+<main class="main" id="ac-main">
+<section class="panel" data-section="0">
+<div class="sectionhead"><div class="eyebrow">Explora y descubre</div><h2>1. La búsqueda del tesoro</h2><p>Imagina que llegas a una isla. Desde el campamento, el mapa da dos instrucciones para encontrar un cofre escondido.</p></div>
+<details><summary>Objetivos de aprendizaje</summary><ol class="list"><li>Identificar los ejes X e Y, el origen y los cuadrantes.</li><li>Interpretar pares ordenados.</li><li>Localizar puntos a partir de sus coordenadas.</li><li>Determinar coordenadas a partir de un punto dado.</li><li>Reconocer cuadrantes y puntos situados en los ejes.</li><li>Aplicar el sistema cartesiano en situaciones cotidianas y de negocios.</li></ol></details>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-treasure" role="img" aria-label="Mapa del tesoro con ejes X e Y y explorador móvil"></svg><div class="graph-note">Mapa cuadriculado • Cada casilla representa una unidad.</div></div><div class="stack"><span class="mapchip">Misión: encuentra el cofre</span><div class="callout"><strong>La pista</strong><p>Desde el campamento, avanza 7 unidades hacia la derecha y 2 unidades hacia abajo.</p></div><p><strong>Antes de moverte:</strong> ¿basta con saber que el tesoro está 7 unidades a la derecha?</p><div class="choices"><button data-predict="yes">Sí</button><button data-predict="no">No</button></div><div class="feedback" id="ac-predict-feedback" aria-live="polite"></div><div class="live"><span class="label">Tu posición</span><span class="large" id="ac-t-pos">(0, 0)</span></div><div class="dpad" aria-label="Mover explorador"><span></span><button data-move="0,1" aria-label="Arriba">↑</button><span></span><button data-move="-1,0" aria-label="Izquierda">←</button><span></span><button data-move="1,0" aria-label="Derecha">→</button><span></span><button data-move="0,-1" aria-label="Abajo">↓</button><span></span></div><button id="ac-t-reset">Regresar al origen</button><button class="primary" id="ac-t-check">Buscar tesoro</button><div id="ac-t-feedback" class="feedback" aria-live="polite">Mueve al explorador con las flechas o toca el mapa.</div></div></div>
+<div class="callout"><strong>Reflexiona</strong><p>Para comunicar una posición con precisión necesitamos dos números: uno indica el desplazamiento horizontal y otro, el vertical. Esta idea nos conduce al sistema de coordenadas cartesianas.</p></div>
+</section>
+<section class="panel" data-section="1" hidden>
+<div class="sectionhead"><div class="eyebrow">Formaliza lo descubierto</div><h2>2. Sistema de coordenadas cartesianas</h2><p>El sistema de coordenadas cartesianas permite localizar un punto mediante un par ordenado (x, y). Está formado por dos ejes perpendiculares: X e Y.</p></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-coordinate" role="img" aria-label="Plano cartesiano manipulable con los ejes X e Y"></svg><div class="graph-note">Arrastra el punto P o modifica las coordenadas.</div></div><div class="stack"><div class="live"><span class="label">Punto P</span><span class="large" id="ac-c-pos">(3, 2)</span><div id="ac-c-location"></div></div><div class="pair"><label>Coordenada x<input id="ac-c-x" type="number" min="-5" max="5" step="1" value="3"></label><label>Coordenada y<input id="ac-c-y" type="number" min="-5" max="5" step="1" value="2"></label></div><button id="ac-c-reset">Regresar al origen</button><div class="callout"><strong>El par ordenado (x, y)</strong><p id="ac-c-description"></p></div><div class="step-list"><div class="step"><strong>Eje X</strong><br>Posición horizontal.</div><div class="step"><strong>Eje Y</strong><br>Posición vertical.</div><div class="step"><strong>Origen (0, 0)</strong><br>Intersección de los ejes.</div></div></div></div>
+</section>
+<section class="panel" data-section="2" hidden>
+<div class="sectionhead"><div class="eyebrow">Reconoce patrones</div><h2>3. Cuadrantes del plano cartesiano</h2><p>Los ejes dividen el plano en cuatro regiones. Arrastra P y observa cómo cambian los signos.</p></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-quadrant" role="img" aria-label="Cuatro cuadrantes de colores con punto móvil"></svg><div class="graph-note">Prueba también ubicar P sobre los ejes.</div></div><div class="stack"><div class="live"><span class="label">Ubicación actual</span><span class="large" id="ac-q-pos">(−2, 3)</span><strong id="ac-q-location"></strong><span id="ac-q-sign"></span></div><div class="pair"><label>Coordenada x<input id="ac-q-x" type="number" min="-5" max="5" step="1" value="-2"></label><label>Coordenada y<input id="ac-q-y" type="number" min="-5" max="5" step="1" value="3"></label></div><button id="ac-q-reset">Regresar al origen</button><div class="qgrid"><div class="qcell qii">II (−, +)<small>Izquierda · arriba</small></div><div class="qcell qi">I (+, +)<small>Derecha · arriba</small></div><div class="qcell qiii">III (−, −)<small>Izquierda · abajo</small></div><div class="qcell qiv">IV (+, −)<small>Derecha · abajo</small></div></div><div class="callout"><strong>Importante</strong><p>Si alguna coordenada es cero, el punto está sobre un eje (o en el origen). No pertenece a ningún cuadrante.</p></div></div></div>
+</section>
+<section class="panel" data-section="3" hidden>
+<div class="sectionhead"><div class="eyebrow">Practica el procedimiento</div><h2>4. Localización de puntos</h2><p>Parte del origen. Desplázate primero en X y luego en Y. El orden de las coordenadas es importante.</p></div>
+<div class="cols"><div class="graph-shell"><svg id="ac-locate" class="plane" role="img" aria-label="Plano cartesiano para visualizar desplazamientos horizontales y verticales"></svg><div class="graph-note">La línea azul indica el desplazamiento horizontal; la vertical, en violeta.</div></div><div class="stack"><div class="live"><span class="label">Punto que queremos localizar</span><span class="large" id="ac-l-target">A(4, 3)</span><div id="ac-l-text">Comienza en el origen.</div></div><div class="pair"><label>Coordenada x<input type="number" id="ac-l-x" min="-5" max="5" step="1" value="4"></label><label>Coordenada y<input type="number" id="ac-l-y" min="-5" max="5" step="1" value="3"></label></div><div class="controls"><button id="ac-l-reset">Reiniciar</button><button class="primary" id="ac-l-next">Siguiente paso</button></div><div class="step-list"><div class="step"><strong>1. Origen</strong><br>Comienza en (0, 0).</div><div class="step"><strong>2. Horizontal</strong><br>x positivo: derecha; x negativo: izquierda.</div><div class="step"><strong>3. Vertical</strong><br>y positivo: arriba; y negativo: abajo.</div></div></div></div>
+</section>
+<section class="panel" data-section="4" hidden>
+<div class="sectionhead"><div class="eyebrow">Aprende con ejemplos</div><h2>5. Ejercicios resueltos</h2><p>Recorre los cinco ejemplos del material de clase. Revela cada paso de la solución.</p></div>
+<div class="exercise-tabs" id="ac-ex-tabs" aria-label="Ejemplo resuelto"></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-example" role="img" aria-label="Representación gráfica del ejercicio resuelto"></svg><div class="graph-note" id="ac-ex-note">Representación del ejemplo.</div></div><div class="stack"><h3 id="ac-ex-title"></h3><p id="ac-ex-question"></p><div class="step-list" id="ac-ex-steps"></div><div class="controls"><button id="ac-ex-reset">Reiniciar</button><button class="primary" id="ac-ex-next">Mostrar primer paso</button></div><div class="feedback good" id="ac-ex-answer"></div></div></div>
+</section>
+<section class="panel" data-section="5" hidden>
+<div class="sectionhead"><div class="eyebrow">Aplica a los negocios</div><h2>6. Ubicación de productos en un almacén</h2><p>Una empresa ficticia de distribución organiza su almacén con una cuadrícula. La recepción es el origen (0, 0); cada unidad equivale a un metro.</p></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-warehouse" role="img" aria-label="Plano de almacén ficticio con posiciones de productos y punto móvil"></svg><div class="graph-note">A, B, C y D representan estantes. P representa tu posición.</div></div><div class="stack"><label class="label" for="ac-w-select">Orden de recogido</label><select id="ac-w-select"><option value="0">Producto A — cajas (4, 3)</option><option value="1">Producto B — botellas (−3, 4)</option><option value="2">Producto C — bolsas (−4, −2)</option><option value="3">Producto D — empaques (3, −4)</option></select><p>Ubica al empleado P en el estante solicitado. ¿Qué desplazamiento debe realizar desde la recepción?</p><div class="pair"><label>Posición x (m)<input id="ac-w-x" type="number" min="-5" max="5" step="1" value="0"></label><label>Posición y (m)<input id="ac-w-y" type="number" min="-5" max="5" step="1" value="0"></label></div><button class="primary" id="ac-w-check">Verificar ubicación</button><div class="feedback" id="ac-w-feedback" aria-live="polite"></div><button id="ac-w-reset">Regresar a recepción</button><div class="callout"><strong>¿Por qué es útil?</strong><p>Las coordenadas permiten comunicar ubicaciones de inventario sin ambigüedades y facilitan la planificación de recorridos.</p></div></div></div>
+</section>
+<section class="panel" data-section="6" hidden>
+<div class="sectionhead"><div class="eyebrow">Practica de forma autónoma</div><h2>7. Práctica propuesta</h2><p>Resuelve los cuatro ejercicios de práctica. Al final, encontrarás un ejercicio complementario aplicado a los negocios.</p></div>
+<div class="exercise-tabs" id="ac-pr-tabs" aria-label="Ejercicio de práctica"></div>
+<div class="live"><div class="label" id="ac-pr-progress">0 de 17 apartados correctos</div><h3 id="ac-pr-title"></h3><p id="ac-pr-enunciado"></p><div id="ac-pr-list"></div><p id="ac-pr-question"></p><div class="item-nav" id="ac-pr-items" aria-label="Apartados del ejercicio"></div></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-practice" role="img" aria-label="Plano de la práctica"></svg><div class="graph-note" id="ac-pr-note"></div></div><div class="stack"><div id="ac-pr-coordinate" class="pair"><label>Coordenada x<input id="ac-pr-x" type="number" min="-8" max="8" step="1" value="0"></label><label>Coordenada y<input id="ac-pr-y" type="number" min="-8" max="8" step="1" value="0"></label></div><div id="ac-pr-quadrant" class="choices" hidden><button data-qchoice="I">Cuadrante I</button><button data-qchoice="II">Cuadrante II</button><button data-qchoice="III">Cuadrante III</button><button data-qchoice="IV">Cuadrante IV</button><button data-qchoice="X">Eje X</button><button data-qchoice="Y">Eje Y</button><button data-qchoice="O">Origen</button></div><div id="ac-pr-table" hidden><table class="practice-table"><thead><tr><th scope="col">Punto</th><th scope="col">Cuadrante</th></tr></thead><tbody><tr><td>(3, 5)</td><td><select id="ac-table-0" aria-label="Cuadrante de (3, 5)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-0"></span></td></tr><tr><td>(−4, 2)</td><td><select id="ac-table-1" aria-label="Cuadrante de (−4, 2)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-1"></span></td></tr><tr><td>(−2, −3)</td><td><select id="ac-table-2" aria-label="Cuadrante de (−2, −3)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-2"></span></td></tr><tr><td>(6, −1)</td><td><select id="ac-table-3" aria-label="Cuadrante de (6, −1)"><option value="">Seleccionar</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select><span class="row-result" id="ac-table-result-3"></span></td></tr></tbody></table></div><button class="primary" id="ac-pr-check">Verificar respuesta</button><div class="controls"><button id="ac-pr-hint">Ver pista</button><button id="ac-pr-retry">Intentar nuevamente</button><button id="ac-pr-solution">Ver solución</button></div><div id="ac-pr-feedback" class="feedback" aria-live="polite"></div><button id="ac-pr-next">Siguiente apartado →</button></div></div>
+</section>
+<section class="panel" data-section="7" hidden>
+<div class="sectionhead"><div class="eyebrow">Consolida lo aprendido</div><h2>8. ¿Qué hemos aprendido?</h2><p>El sistema de coordenadas cartesianas permite representar una posición mediante dos números.</p></div>
+<div class="cols"><div class="graph-shell"><svg class="plane" id="ac-summary" role="img" aria-label="Resumen de los cuadrantes con puntos ejemplares"></svg><div class="graph-note">El plano es la base para interpretar futuras gráficas.</div></div><div class="stack"><div class="qgrid"><div class="qcell qii">II (−, +)</div><div class="qcell qi">I (+, +)</div><div class="qcell qiii">III (−, −)</div><div class="qcell qiv">IV (+, −)</div></div><div class="summary"><div><strong>Eje X</strong>Horizontal</div><div><strong>Eje Y</strong>Vertical</div><div><strong>(0, 0)</strong>Origen</div><div><strong>(x, y)</strong>Par ordenado</div></div><div class="callout"><strong>Recuerda</strong><p>Un punto sobre un eje no pertenece a ningún cuadrante. Primero localiza x; luego y.</p></div><div class="live"><strong id="ac-summary-score">Práctica: 0 de 17 apartados correctos</strong><button id="ac-summary-review" class="primary">Volver a los ejercicios</button></div></div></div>
+<div class="callout"><strong>Próximo paso</strong><p>Con estas ideas podremos representar rectas y estudiar la pendiente como razón de cambio.</p></div>
+</section>
+<div class="foot"><button id="ac-prev">← Sección anterior</button><span id="ac-section-count">Sección 1 de 8</span><button class="primary" id="ac-next">Siguiente sección →</button></div>
+</main></div>
+<script>
+(()=>{
+const root=document.getElementById('amecu-preview'), $=id=>root.querySelector('#ac-'+id), all=s=>[...root.querySelectorAll(s)];
+const sections=['La búsqueda del tesoro','Sistema cartesiano','Cuadrantes','Localización de puntos','Ejercicios resueltos','Aplicación a negocios','Práctica','Síntesis'];
+const col=['#167447','#215fc1','#a95b08','#7a3fb2'], fills=['#e5f5ea','#e5efff','#fff0d9','#f0e5fa'];
+const fmt=n=>String(n).replace('-','−'), pair=p=>'('+fmt(p[0])+', '+fmt(p[1])+')', same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const quadrant=([x,y])=>x===0&&y===0?'O':x===0?'Y':y===0?'X':x>0&&y>0?'I':x<0&&y>0?'II':x<0&&y<0?'III':'IV';
+const name=q=>({I:'Cuadrante I',II:'Cuadrante II',III:'Cuadrante III',IV:'Cuadrante IV',X:'Eje X',Y:'Eje Y',O:'Origen'})[q];
+const color=p=>col[['I','II','III','IV'].indexOf(quadrant(p))]||'#516776';
+const dir=(v,axis)=>v===0?'sin desplazamiento '+(axis==='x'?'horizontal':'vertical'):Math.abs(v)+' '+(Math.abs(v)===1?'unidad':'unidades')+' hacia '+(axis==='x'?(v>0?'la derecha':'la izquierda'):(v>0?'arriba':'abajo'));
+const sign=n=>n>0?'+':n<0?'−':'0';
+const feedback=(el,msg,type='')=>{el.textContent=msg;el.className='feedback'+(type?' '+type:'')};
+const clamp=(v,m)=>Math.max(-m,Math.min(m,Math.round(v)));
+const controls=(x,y,set,max)=>{for(const input of [x,y])input.addEventListener('change',()=>{if(input.value==='')input.value='0';set([clamp(Number(x.value)||0,max),clamp(Number(y.value)||0,max)])})};
+const pointInput=(x,y,p)=>{x.value=p[0];y.value=p[1]};
+const plane=(id,max,{interactive=false,treasure=false,quadrants=true,axisOnly=false}={})=>{
+ const svg=$(id);let state={points:[],path:[],showQuads:quadrants},size=360,c=180,u=26,callback=null,moving=false;
+ const sx=x=>c+x*u, sy=y=>c-y*u;
+ const attrs=(p,label='P')=>({p,label});
+ const draw=()=>{
+  const measured=svg.parentElement.clientWidth-12;size=Math.max(260,Math.min(540,measured>0?measured:380));c=size/2;u=(size/2-35)/max;
+  svg.setAttribute('viewBox','0 0 '+size+' '+size);
+  const l=sx(-max),r=sx(max),t=sy(max),b=sy(-max);
+  let h='<rect x="'+l+'" y="'+t+'" width="'+(r-l)+'" height="'+(b-t)+'" rx="5" fill="'+(treasure?'#f7f0d7':'#fcfdff')+'"/>';
+  if(state.showQuads){[[c,t,0],[l,t,1],[l,c,2],[c,c,3]].forEach(([x,y,i])=>h+='<rect x="'+x+'" y="'+y+'" width="'+(c-l)+'" height="'+(c-l)+'" fill="'+fills[i]+'"/>')}
+  for(let i=-max;i<=max;i++){let x=sx(i),y=sy(i);h+='<path d="M'+x+' '+t+' V'+b+' M'+l+' '+y+' H'+r+'" stroke="#bacbd4" stroke-width=".65" opacity=".73"/>';
+   if(i!==0){h+='<path d="M'+x+' '+(c-3)+' V'+(c+3)+' M'+(c-3)+' '+y+' H'+(c+3)+'" stroke="#142f43" stroke-width="1"/>';if(max<=5||i%2===0||size>=380)h+='<text x="'+x+'" y="'+(c+16)+'" text-anchor="middle" font-size="12" fill="#354d5d">'+fmt(i)+'</text><text x="'+(c-7)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#354d5d">'+fmt(i)+'</text>'}
+  }
+  h+='<path d="M'+(l-9)+' '+c+' H'+(r+13)+' M'+c+' '+(b+9)+' V'+(t-13)+'" stroke="#142f43" stroke-width="2" fill="none"/><path d="M'+(r+6)+' '+(c-5)+' L'+(r+13)+' '+c+' L'+(r+6)+' '+(c+5)+' M'+(c-5)+' '+(t-6)+' L'+c+' '+(t-13)+' L'+(c+5)+' '+(t-6)+'" stroke="#142f43" stroke-width="2" fill="none"/>';
+  h+='<text x="'+(r+17)+'" y="'+(c-9)+'" font-size="17" font-weight="800" fill="#142f43">X</text><text x="'+(c+10)+'" y="'+(t-14)+'" font-size="17" font-weight="800" fill="#142f43">Y</text><text x="'+(c+7)+'" y="'+(c+16)+'" font-size="12" fill="#354d5d">0</text>';
+  if(state.showQuads){[[r-10,t+17,'I',0,'end'],[l+10,t+17,'II',1,'start'],[l+10,b-8,'III',2,'start'],[r-10,b-8,'IV',3,'end']].forEach(([x,y,k,i,a])=>h+='<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="15" font-weight="800" fill="'+col[i]+'">'+k+'</text>')}
+  if(treasure){
+    const icon=(x,y,s)=>'<text x="'+sx(x)+'" y="'+(sy(y)+6)+'" text-anchor="middle" font-size="23" aria-hidden="true">'+s+'</text>';
+    h+=icon(-6,6,'🌴')+icon(6,6,'🌴')+icon(-6,-5,'🌴')+icon(5,-6,'🌴')+icon(-4,4,'🪨')+icon(3,5,'🪨')+icon(-5,-3,'🌊');
+    h+='<circle cx="'+c+'" cy="'+c+'" r="7" fill="#fff" stroke="#976b27" stroke-width="2"/><text x="'+(c+9)+'" y="'+(c-12)+'" font-size="12" class="plotlabel">Campamento</text>';
+    if(state.found)h+=icon(7,-2,'💰');
+  }
+  if(state.path.length>1){let p=state.path;for(let i=1;i<p.length;i++)h+='<path d="M'+sx(p[i-1][0])+' '+sy(p[i-1][1])+' L'+sx(p[i][0])+' '+sy(p[i][1])+'" stroke="'+(i===1?'#2164b9':'#7a3fb2')+'" stroke-width="2.4" stroke-dasharray="5 4" fill="none"/>'}
+  for(const pt of state.points){const [x,y]=pt.p,px=sx(x),py=sy(y),pc=pt.c||color(pt.p),label=pt.label||'P',anchor=x>=max-1?'end':'start',lx=px+(anchor==='end'?-9:9),ly=py<t+21?py+19:py-10;
+    if(pt.ring){h+='<rect x="'+(px-8)+'" y="'+(py-8)+'" width="16" height="16" rx="3" fill="white" stroke="'+pc+'" stroke-width="2.3"/>'}
+    else {if(pt.active)h+='<circle cx="'+px+'" cy="'+py+'" r="12" fill="'+pc+'" opacity=".2"/>';h+='<circle cx="'+px+'" cy="'+py+'" r="5.8" fill="'+pc+'" stroke="white" stroke-width="1.5"/>'}
+    if(!pt.noLabel)h+='<text x="'+lx+'" y="'+ly+'" text-anchor="'+anchor+'" class="plotlabel" font-size="12">'+label+(pt.hidePair?'':pair(pt.p))+'</text>';
+  }
+  svg.innerHTML=h;
+ };
+ const move=e=>{if(!callback)return;const rect=svg.getBoundingClientRect(),px=(e.clientX-rect.left)*size/rect.width,py=(e.clientY-rect.top)*size/rect.height;callback([clamp((px-c)/u,max),clamp((c-py)/u,max)])};
+ if(interactive){svg.style.cursor='crosshair';svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;moving=true;svg.setPointerCapture(e.pointerId);move(e)});svg.addEventListener('pointermove',e=>{if(moving)move(e)});svg.addEventListener('pointerup',()=>moving=false);svg.addEventListener('pointercancel',()=>moving=false)}
+ const observer=new ResizeObserver(()=>{if(svg.parentElement.clientWidth>0)draw()});observer.observe(svg.parentElement);
+ return {set:s=>{state={...state,...s};draw()},on:fn=>callback=fn,draw};
+};
+const point=(p,label='P',extra={})=>({p,label,...extra});
+let current=0, graphs=[];
+$('nav').innerHTML=sections.map((s,i)=>'<button data-nav="'+i+'" '+(i===0?'aria-current="step"':'')+'><span class="num">'+(i+1)+'.</span>'+s+'</button>').join('');
+const goto=i=>{current=Math.max(0,Math.min(7,i));all('[data-section]').forEach((e,j)=>e.hidden=j!==current);all('[data-nav]').forEach((e,j)=>j===current?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'));$('progress-txt').textContent=(current+1)+' de 8';$('progress').style.width=((current+1)*12.5)+'%';$('section-count').textContent='Sección '+(current+1)+' de 8';$('prev').disabled=current===0;$('next').disabled=current===7;requestAnimationFrame(()=>graphs.forEach(g=>g.draw()))};
+all('[data-nav]').forEach(b=>b.onclick=()=>goto(+b.dataset.nav));$('prev').onclick=()=>goto(current-1);$('next').onclick=()=>goto(current+1);$('practice-link').onclick=()=>goto(6);
+let t=[0,0],found=false;
+const tg=plane('treasure',8,{interactive:true,treasure:true,quadrants:false});graphs.push(tg);
+const setT=p=>{t=p;found=false;tg.set({points:[point(t,'P',{active:true,c:'#087d81'})],found:false,path:[[0,0],[p[0],0],p]});$('t-pos').textContent=pair(t)};
+tg.on(setT);setT(t);all('[data-move]').forEach(b=>b.onclick=()=>{const d=b.dataset.move.split(',').map(Number);setT([clamp(t[0]+d[0],8),clamp(t[1]+d[1],8)])});
+$('t-reset').onclick=()=>{setT([0,0]);feedback($('t-feedback'),'Has regresado al campamento.')};
+$('t-check').onclick=()=>{if(same(t,[7,-2])){found=true;tg.set({found:true});feedback($('t-feedback'),'¡Encontraste el tesoro! Su posición es (7, −2). Necesitamos la posición horizontal y vertical.','good')}else{feedback($('t-feedback'),'Aún no está aquí. Revisa la pista: desde (0, 0), siete a la derecha y dos hacia abajo.','bad')}};
+all('[data-predict]').forEach(b=>b.onclick=()=>{all('[data-predict]').forEach(a=>a.classList.toggle('selected',a===b));feedback($('predict-feedback'),b.dataset.predict==='no'?'¡Exacto! También necesitamos saber cuánto subir o bajar.':'Piensa: hay muchas posiciones con el mismo desplazamiento horizontal.',b.dataset.predict==='no'?'good':'bad')});
+const cg=plane('coordinate',5,{interactive:true,quadrants:false}),qg=plane('quadrant',5,{interactive:true,quadrants:true});graphs.push(cg,qg);
+const setC=p=>{cg.set({points:[point(p,'P',{active:true,c:'#087d81'})],path:[[0,0],[p[0],0],p]});pointInput($('c-x'),$('c-y'),p);$('c-pos').textContent=pair(p);$('c-location').textContent=name(quadrant(p));$('c-description').textContent='Desde el origen: '+dir(p[0],'x')+'; luego '+dir(p[1],'y')+'.'};
+cg.on(setC);controls($('c-x'),$('c-y'),setC,5);$('c-reset').onclick=()=>setC([0,0]);setC([3,2]);
+const setQ=p=>{qg.set({points:[point(p,'P',{active:true})],path:[[0,0],[p[0],0],p]});pointInput($('q-x'),$('q-y'),p);$('q-pos').textContent=pair(p);$('q-location').textContent=name(quadrant(p));$('q-location').style.color=color(p);$('q-sign').textContent='Signo de x: '+sign(p[0])+'  ·  Signo de y: '+sign(p[1])};
+qg.on(setQ);controls($('q-x'),$('q-y'),setQ,5);$('q-reset').onclick=()=>setQ([0,0]);setQ([-2,3]);
+const lg=plane('locate',5);graphs.push(lg);let lp=[4,3],ls=0;
+const renderL=()=>{const p=ls===0?[0,0]:ls===1?[lp[0],0]:lp;lg.set({points:[point(p,ls===2?'A':'P',{active:true})],path:ls===0?[]:ls===1?[[0,0],[lp[0],0]]:[[0,0],[lp[0],0],lp]});$('l-target').textContent='A'+pair(lp);pointInput($('l-x'),$('l-y'),lp);$('l-text').textContent=ls===0?'Comienza en el origen (0, 0).':ls===1?'Desplazamiento horizontal: '+dir(lp[0],'x')+'.': 'Desplazamiento vertical: '+dir(lp[1],'y')+'. Llegaste a '+name(quadrant(lp))+'.';$('l-next').disabled=ls===2;$('l-next').textContent=ls===2?'Punto localizado':'Siguiente paso';};
+const setL=p=>{lp=p;ls=0;renderL()};controls($('l-x'),$('l-y'),setL,5);$('l-reset').onclick=()=>{ls=0;renderL()};$('l-next').onclick=()=>{ls=Math.min(ls+1,2);renderL()};renderL();
+const examples=[
+ {title:'Localizar un punto',question:'Localice el punto A(4, 3).',p:[4,3],label:'A',steps:['Desde el origen, avanza 4 unidades hacia la derecha.','Sube 3 unidades y marca A(4, 3).'],answer:'A(4, 3) está en el cuadrante I.'},
+ {title:'Identificar coordenadas',question:'Un punto está 5 unidades a la izquierda del origen y 2 unidades arriba. Determine sus coordenadas.',p:[-5,2],label:'P',steps:['Izquierda significa x = −5.','Arriba significa y = 2.'],answer:'Las coordenadas son (−5, 2).'},
+ {title:'Determinar el cuadrante',question:'¿En qué cuadrante se encuentra (−3, −4)?',p:[-3,-4],label:'P',steps:['La coordenada x es negativa.','La coordenada y también es negativa.'],answer:'(−3, −4) pertenece al cuadrante III.'},
+ {title:'Aplicación en un mapa',question:'Un tesoro está en (7, −2). ¿Qué movimientos debemos realizar desde el origen?',p:[7,-2],label:'T',steps:['Como x = 7, avanza 7 unidades a la derecha.','Como y = −2, baja 2 unidades.'],answer:'Siete unidades a la derecha y dos abajo.'},
+ {title:'Identificar varios cuadrantes',question:'Determine los cuadrantes de A(4, 2), B(−5, 3), C(−2, −4) y D(3, −1).',points:[[4,2],[-5,3],[-2,-4],[3,-1]],steps:['A: (+,+) → I.','B: (−,+) → II.','C: (−,−) → III.','D: (+,−) → IV.'],answer:'Los puntos A, B, C y D pertenecen respectivamente a I, II, III y IV.'}];
+const eg=plane('example',8);graphs.push(eg);let ex=0,es=0;
+$('ex-tabs').innerHTML=examples.map((_,i)=>'<button data-example="'+i+'">Ej. '+(i+1)+'</button>').join('');
+const renderE=()=>{const e=examples[ex];all('[data-example]').forEach((b,i)=>b.classList.toggle('selected',i===ex));$('ex-title').textContent=e.title;$('ex-question').textContent=e.question;$('ex-steps').innerHTML=e.steps.slice(0,es).map((s,i)=>'<div class="step"><strong>Paso '+(i+1)+'</strong><br>'+s+'</div>').join('');$('ex-next').disabled=es>=e.steps.length;$('ex-next').textContent=es===0?'Mostrar primer paso':es>=e.steps.length?'Solución completa':'Mostrar siguiente paso';$('ex-answer').textContent=es>=e.steps.length?e.answer:'';let pts=[],route=[];if(e.points){pts=e.points.slice(0,es).map((p,i)=>point(p,'ABCD'[i]))}else if(es>0){const p=es===1?[e.p[0],0]:e.p;pts=[point(p,es===1?'P':e.label)];route=es===1?[[0,0],p]:[[0,0],[e.p[0],0],p]}eg.set({points:pts,path:route})};
+all('[data-example]').forEach(b=>b.onclick=()=>{ex=+b.dataset.example;es=0;renderE()});$('ex-next').onclick=()=>{es=Math.min(es+1,examples[ex].steps.length);renderE()};$('ex-reset').onclick=()=>{es=0;renderE()};renderE();
+const bins=[[4,3],[-3,4],[-4,-2],[3,-4]],wg=plane('warehouse',5,{interactive:true});graphs.push(wg);let wp=[0,0];
+const setW=p=>{wp=p;wg.set({points:[...bins.map((a,i)=>point(a,'ABCD'[i],{ring:true,hidePair:true})),point(p,'P',{active:true,c:'#087d81'})],path:[[0,0],[p[0],0],p]});pointInput($('w-x'),$('w-y'),p)};
+wg.on(setW);controls($('w-x'),$('w-y'),setW,5);$('w-reset').onclick=()=>{setW([0,0]);feedback($('w-feedback'),'')};$('w-select').onchange=()=>{setW([0,0]);feedback($('w-feedback'),'')};$('w-check').onclick=()=>{let k=+$('w-select').value,p=bins[k];feedback($('w-feedback'),same(wp,p)?'¡Producto localizado! Desde la recepción: '+dir(p[0],'x')+' y '+dir(p[1],'y')+'.':'Revisa la orden. Tu ubicación es '+pair(wp)+'; el estante solicitado está en '+pair(p)+'.',same(wp,p)?'good':'bad')};setW(wp);
+const practice=[
+ {title:'Localizar puntos',prompt:'Localice los siguientes puntos en el plano cartesiano:',mode:'locate',items:[[2,4],[-3,2],[-4,-1],[3,-3]]},
+ {title:'Identificar cuadrantes',prompt:'Indique el cuadrante al que pertenece cada punto:',mode:'quad',items:[[5,1],[-2,4],[-3,-5],[4,-2]]},
+ {title:'Determinar coordenadas',prompt:'Determine las coordenadas del punto descrito:',mode:'describe',items:[[4,3],[-2,5],[-3,-4],[5,-2]]},
+ {title:'Completar la tabla',prompt:'Complete la siguiente tabla:',mode:'table',items:[[3,5],[-4,2],[-2,-3],[6,-1]]},
+ {title:'Desafío final: localización empresarial',prompt:'En un almacén ficticio un estante está directamente 4 metros al sur de recepción, en la misma posición horizontal. Ubícalo y observa en qué parte del plano se encuentra.',mode:'challenge',items:[[0,-4]]}];
+const pg=plane('practice',8,{interactive:true,quadrants:true});graphs.push(pg);let pi=0,pj=0,pp=[0,0],choice='',done=new Set();
+const key=()=>pi+'-'+pj;
+const total=practice.reduce((a,e)=>a+e.items.length,0);
+const score=()=>{$('pr-progress').textContent=done.size+' de '+total+' apartados correctos';$('summary-score').textContent='Práctica: '+done.size+' de '+total+' apartados correctos'};
+$('pr-tabs').innerHTML=practice.map((_,i)=>'<button data-pr="'+i+'">'+(i===4?'Desafío':'Ejercicio '+(i+1))+'</button>').join('');
+const describe=p=>dir(p[0],'x').replace('hacia la derecha','a la derecha').replace('hacia la izquierda','a la izquierda')+' y '+dir(p[1],'y').replace('hacia arriba','arriba').replace('hacia abajo','abajo')+' del origen.';
+const tableFields=()=>[0,1,2,3].map(i=>$('table-'+i));
+const clearTable=()=>{tableFields().forEach((el,i)=>{el.value='';$('table-result-'+i).textContent='';$('table-result-'+i).className='row-result'})};
+const updatePlot=()=>{let e=practice[pi],a=e.items[pj];const isquad=e.mode==='quad',istable=e.mode==='table';
+let pts=istable?e.items.map((p,i)=>point(p,'ABCD'[i],{hidePair:false})):isquad?[point(a,'A',{hidePair:true})]:[point(pp,'P',{active:true,c:'#087d81'})];
+pg.set({showQuads:true,points:pts,path:isquad||istable?[]:[[0,0],[pp[0],0],pp]});pointInput($('pr-x'),$('pr-y'),pp)};
+const renderItems=()=>{$('pr-items').innerHTML='<span class="muted">Apartado:</span>'+practice[pi].items.map((_,i)=>'<button data-pitem="'+i+'" class="'+(done.has(pi+'-'+i)?'correct ':'')+(i===pj?'selected':'')+'">'+(i+1)+'</button>').join('');all('[data-pitem]').forEach(b=>b.onclick=()=>{pj=+b.dataset.pitem;resetP()});score()};
+const resetP=()=>{pp=[0,0];choice='';all('[data-pr]').forEach((b,i)=>b.classList.toggle('selected',i===pi));all('[data-qchoice]').forEach(b=>b.classList.remove('selected'));
+const e=practice[pi],a=e.items[pj],isquad=e.mode==='quad',istable=e.mode==='table';
+$('pr-title').textContent=(pi===4?'Ejercicio complementario':'Ejercicio '+(pi+1))+'. '+e.title;
+$('pr-enunciado').textContent=e.prompt;
+$('pr-list').innerHTML=istable||e.mode==='challenge'?'':e.mode==='locate'?'<strong>'+e.items.map(pair).join(' &nbsp; · &nbsp; ')+'</strong>':'<ol class="practice-prompt-list">'+e.items.map(p=>'<li>'+(isquad?pair(p):describe(p))+'</li>').join('')+'</ol>';
+$('pr-question').textContent=istable||e.mode==='challenge'?'':e.mode==='locate'?'Apartado '+(pj+1)+': localiza '+pair(a)+'.':isquad?'Apartado '+(pj+1)+': selecciona el cuadrante de '+pair(a)+'.':'Apartado '+(pj+1)+': escribe las coordenadas.';
+$('pr-note').textContent=istable?'Observa los cuatro puntos y completa la tabla.':isquad?'Observa el punto y selecciona su ubicación.':'Arrastra el punto P o escribe sus coordenadas.';
+$('pr-coordinate').hidden=isquad||istable;$('pr-quadrant').hidden=!isquad;$('pr-table').hidden=!istable;$('pr-items').hidden=istable||e.mode==='challenge';
+$('pr-check').textContent=istable?'Verificar tabla':'Verificar respuesta';
+feedback($('pr-feedback'),'');renderItems();updatePlot();$('pr-next').disabled=pi===4&&pj===0;$('pr-next').textContent=istable?'Siguiente ejercicio →':'Siguiente apartado →'};
+pg.on(p=>{if(!['quad','table'].includes(practice[pi].mode)){pp=p;updatePlot()}});controls($('pr-x'),$('pr-y'),p=>{pp=p;updatePlot()},8);
+all('[data-pr]').forEach(b=>b.onclick=()=>{pi=+b.dataset.pr;pj=0;resetP()});all('[data-qchoice]').forEach(b=>b.onclick=()=>{choice=b.dataset.qchoice;all('[data-qchoice]').forEach(a=>a.classList.toggle('selected',a===b))});
+tableFields().forEach((el,i)=>el.onchange=()=>{$('table-result-'+i).textContent='';$('table-result-'+i).className='row-result'});
+$('pr-check').onclick=()=>{const e=practice[pi],a=e.items[pj],isquad=e.mode==='quad';
+if(e.mode==='table'){let n=0;tableFields().forEach((el,i)=>{let correct=el.value===quadrant(e.items[i]),r=$('table-result-'+i);if(correct){n++;done.add(pi+'-'+i)}r.textContent=correct?'Correcto':el.value?'Revisa los signos':'Pendiente';r.className='row-result '+(correct?'good':'bad')});score();feedback($('pr-feedback'),n===4?'¡Excelente! Los cuatro cuadrantes son correctos.':n+' de 4 respuestas correctas. Revisa los signos de cada punto e inténtalo de nuevo.',n===4?'good':'bad');return}
+const ok=isquad?choice===quadrant(a):same(pp,a);if(isquad&&!choice){feedback($('pr-feedback'),'Selecciona una respuesta antes de verificar.','bad');return}if(ok){done.add(key());feedback($('pr-feedback'),'¡Correcto! '+pair(a)+' se encuentra en '+name(quadrant(a))+'.','good');renderItems()}else{feedback($('pr-feedback'),isquad?'Aún no. Observa los signos de x e y y compáralos con la región del plano.':'Aún no. Tu punto es '+pair(pp)+'. Revisa primero la posición horizontal y después la vertical.','bad')}};
+$('pr-hint').onclick=()=>{let e=practice[pi],a=e.items[pj];feedback($('pr-feedback'),e.mode==='table'?'Pista: clasifica los signos de x e y de cada fila: (+,+) → I; (−,+) → II; (−,−) → III; (+,−) → IV.':e.mode==='quad'?'Pista: x tiene signo '+sign(a[0])+' e y tiene signo '+sign(a[1])+'.':e.mode==='challenge'?'Pista: misma posición horizontal significa x = 0; sur significa y negativa.':'Pista: primero '+dir(a[0],'x')+'; luego '+dir(a[1],'y')+'.')};
+$('pr-solution').onclick=()=>{let e=practice[pi],a=e.items[pj];if(e.mode==='table'){tableFields().forEach((el,i)=>{el.value=quadrant(e.items[i]);$('table-result-'+i).textContent='Solución';$('table-result-'+i).className='row-result'});feedback($('pr-feedback'),'Solución: '+e.items.map(p=>pair(p)+' → '+quadrant(p)).join('; ')+'.');return}feedback($('pr-feedback'),'Solución: '+pair(a)+' pertenece a '+name(quadrant(a))+'. Desde el origen: '+dir(a[0],'x')+'; luego '+dir(a[1],'y')+'.');if(e.mode!=='quad'){pp=a.slice();updatePlot()}else{choice=quadrant(a);all('[data-qchoice]').forEach(b=>b.classList.toggle('selected',b.dataset.qchoice===choice))}};
+$('pr-retry').onclick=()=>{if(practice[pi].mode==='table')clearTable();resetP()};$('pr-next').onclick=()=>{if(practice[pi].mode!=='table'&&pj<practice[pi].items.length-1)pj++;else if(pi<4){pi++;pj=0}resetP()};resetP();
+const sg=plane('summary',5);graphs.push(sg);sg.set({points:[[3,2],[-3,3],[-3,-2],[3,-2]].map((p,i)=>point(p,'ABCD'[i]))});$('summary-review').onclick=()=>goto(6);goto(0);
+})();
+</script>
+</div>
+
+<script src="../pwa.js" defer></script>
+</body>
+</html>
