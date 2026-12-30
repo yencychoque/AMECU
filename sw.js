@@ -1,4 +1,4 @@
-const CACHE = 'amecu-platform-v6';
+const CACHE = 'amecu-platform-v8';
 const ROOT = self.registration.scope;
 const CORE = ['index.html','manifest.webmanifest','pwa.js','clase01/index.html','clase02/index.html','clase14/index.html','clase15/index.html','clase14/icon-192.png','clase14/icon-512.png'];
 self.addEventListener('install', event => {
