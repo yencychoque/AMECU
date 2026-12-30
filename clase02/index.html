@@ -14,7 +14,8 @@ h1,h2,h3,h4,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,40px);line-height:1.17
 @media(max-width:850px){.shell{grid-template-columns:1fr;padding:12px;gap:12px}.nav{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.nav .muted,.nav .track{grid-column:1/-1}.nav button{min-height:44px}.cols{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.titlebar,header{padding:19px 18px}}
 @media(max-width:520px){.grid2{grid-template-columns:1fr}.panel{padding:14px;gap:16px}.card{padding:12px}.actions button{flex:1}.bottomnav button{font-size:13px;padding:8px}.graph{padding:3px}.stepbar button{flex:1}.dpad button{font-size:12px}.nav button{font-size:12px;line-height:1.3}.formula{font-size:20px}.grid4 .card{padding:8px}.grid4 .card h4{font-size:14px}.grid4 .card .formula{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style>
+.origin-pad{width:min(100%,380px);margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.origin-pad button{min-height:52px;padding:8px 4px;font-size:14px;color:var(--navy);border:1px solid #a9c8cf;background:#eef7f7}.origin-pad button:hover{background:#d4eeee}.origin-pad .dir-symbol{display:block;font-size:21px;font-weight:800;line-height:1.1}.origin-pad .axis-x{color:var(--blue)}.origin-pad .axis-y{color:var(--orange)}.origin-pad .position{min-height:54px;display:grid;place-content:center;background:#f2f6fa;border-radius:8px;font-size:16px;text-align:center}.origin-pad .position small{font-size:11px}.origin-layout{display:grid;gap:12px;min-width:0}#originDemo .origin-layout{grid-template-columns:minmax(0,1.25fr) minmax(225px,.85fr);align-items:center}#originDemo .origin-pad-wrap{padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}@media(max-width:1000px){#originDemo .origin-layout{grid-template-columns:1fr}}.origin-pad-wrap{display:grid;gap:6px;min-width:0}.origin-pad-wrap h4{margin:0;text-align:center}.origin-note{font-size:13px;color:var(--muted);text-align:center;margin:0}.origin-message{min-height:42px}.origin-coords{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.origin-coords span{padding:4px 10px;background:#f1f6f8;border-radius:7px;font-weight:700}
+.origin-pad .origin-reset{grid-column:2;grid-row:2;background:var(--wine);border-color:var(--wine);color:#fff;font-size:12px;line-height:1.25;padding:7px 4px;min-width:0;overflow-wrap:normal;min-height:60px}.origin-pad .origin-reset:hover{background:#6f102d;color:#fff}.origin-pad .up{grid-column:2;grid-row:1}.origin-pad .left{grid-column:1;grid-row:2}.origin-pad .right{grid-column:3;grid-row:2}.origin-pad .down{grid-column:2;grid-row:3}.origin-pad-wrap>.position{display:flex;justify-content:center;align-items:center;gap:8px;min-height:30px;padding:4px 8px;background:#edf3f7;border-radius:7px}.origin-pad-wrap>.position small{font-size:12px;color:var(--muted)}.origin-pad-wrap>.position strong{font-size:16px}</style>
 </head>
 <body>
 <header><div style="font-size:14px;font-weight:700;letter-spacing:.03em">UNIVERSIDAD DE PUERTO RICO<br>RECINTO DE RÍO PIEDRAS</div><div style="border-top:1px solid #527083;margin:12px 0"></div><strong>ƒ &nbsp; MECU 3031</strong><div style="font-size:17px">Métodos Cuantitativos</div><div style="font-size:14px;color:#c8dee7">Prof. Yency E. Choque Dextre</div></header>
@@ -35,8 +36,8 @@ h1,h2,h3,h4,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,40px);line-height:1.17
 </section>
 <section class="panel" id="sec2" hidden>
 <div><h2>2. Descubriendo la pendiente</h2><p>En la Clase 1 aprendimos a localizar un punto mediante un par ordenado (x, y). Ahora utilizaremos los desplazamientos para descubrir la pendiente.</p></div>
-<div class="sub"><h3>2.1. Recordemos lo aprendido en la Clase 1</h3><p>Localicemos el punto A(3,4). Comienza en el origen, avanza 3 unidades a la derecha y sube 4 unidades.</p><div id="originDemo"></div></div>
-<div class="sub"><h3>2.2. Practiquemos los desplazamientos y la pendiente</h3><p>En cada ejemplo, comienza en el origen (0,0). Sigue primero la dirección del eje X y luego la del eje Y. Al final, calcula e interpreta la pendiente.</p><div id="originExamples" class="grid2"></div><div class="tablewrap"><table><thead><tr><th>Desplazamiento</th><th>Signo</th></tr></thead><tbody><tr><td>Derecha</td><td class="x">Δx positivo</td></tr><tr><td>Izquierda</td><td class="x">Δx negativo</td></tr><tr><td>Arriba</td><td class="y">Δy positivo</td></tr><tr><td>Abajo</td><td class="y">Δy negativo</td></tr></tbody></table></div><div id="inclinationQuestion"></div><div class="callout"><strong>Recuerda</strong><p>La pendiente se interpreta considerando un aumento de una unidad en X, incluso si para localizar un punto nos desplazamos hacia la izquierda.</p></div></div>
+<div class="sub"><h3>2.1. Recordemos lo aprendido en la Clase 1</h3><p>Localicemos el punto A(3,4). Comienza en el origen. Usa los botones de dirección para avanzar 3 unidades a la derecha y subir 4 unidades. Cada pulsación mueve el punto una unidad.</p><div id="originDemo"></div></div>
+<div class="sub"><h3>2.2. Practiquemos los desplazamientos y la pendiente</h3><p>En cada ejemplo, comienza en el origen (0,0). Usa los botones de dirección para mover el punto una unidad a la vez: primero en la dirección del eje X y luego en la del eje Y. Al final, calcula e interpreta la pendiente.</p><div id="originExamples" class="grid2"></div><div class="tablewrap"><table><thead><tr><th>Desplazamiento</th><th>Signo</th></tr></thead><tbody><tr><td>Derecha</td><td class="x">Δx positivo</td></tr><tr><td>Izquierda</td><td class="x">Δx negativo</td></tr><tr><td>Arriba</td><td class="y">Δy positivo</td></tr><tr><td>Abajo</td><td class="y">Δy negativo</td></tr></tbody></table></div><div id="inclinationQuestion"></div><div class="callout"><strong>Recuerda</strong><p>La pendiente se interpreta considerando un aumento de una unidad en X, incluso si para localizar un punto nos desplazamos hacia la izquierda.</p></div></div>
 <div class="sub"><h3>2.3. Exploremos la inclinación</h3><p>Predice qué sucederá si conservas la altura y aumentas el avance horizontal. Después modifica los controles y comprueba tu predicción.</p><div id="slopeLab"></div></div>
 <div class="sub"><h3>2.4. Comparemos dos caminos</h3><p>Ambos caminos alcanzan la misma altura de 6 metros, pero tienen diferentes avances horizontales.</p><div class="grid2" id="paths"></div><div id="pathQuestion"></div><div class="callout"><strong>Construyamos el concepto de pendiente</strong><p>La pendiente representa el cambio vertical por cada unidad de cambio horizontal.</p><div id="basicFormula"></div><p>En el camino A, m = 6/4 = 1.50; sube 1.50 m por metro horizontal. En B, m = 6/8 = 0.75; sube 0.75 m por metro horizontal.</p></div></div>
 </section>
@@ -151,7 +152,61 @@ function feedback(el,html,ok){el.className='feedback '+(ok===undefined?'':ok?'go
 function single(el,question,opts,ans,ex){let id='q'+(++uid);el.innerHTML=`<div class="card"><strong>${question}</strong>${options(id,opts)}<div class="feedback" role="status"></div></div>`;el.addEventListener('change',()=>{let ok=selected(el,id)===ans;feedback(q(el,'.feedback'),ok?'¡Correcto! '+ex:'Inténtalo nuevamente. Observa la gráfica y compara los desplazamientos.',ok)})}
 function horizontalStep(a,b){let dx=b[0]-a[0];return dx===0?'No existe desplazamiento horizontal.':`Avanza ${fmt(Math.abs(dx))} ${Math.abs(dx)===1?'unidad':'unidades'} a la ${dx>0?'derecha':'izquierda'}.`}
 function verticalStep(a,b){let dy=b[1]-a[1];return dy===0?'No existe desplazamiento vertical.':`${dy>0?'Sube':'Baja'} ${fmt(Math.abs(dy))} ${Math.abs(dy)===1?'unidad':'unidades'}.`}
+function originExample(el,a,b,opt={}){
+ let step=0,x=0,y=0,notice='';
+ const [tx,ty]=b,m=slope(a,b);
+ el.innerHTML=`<div class="card"><div class="row between"><strong>${opt.title||'De las coordenadas a la pendiente'}</strong><span class="muted count"></span></div>
+ <div class="origin-layout"><div class="g"></div>
+ <div class="origin-pad-wrap"><h4>Mueve el punto</h4><p class="origin-note">Primero X (izquierda o derecha), luego Y (arriba o abajo).</p>
+ <div class="position"><small>Posición actual</small><strong class="point-position"></strong></div>
+ <div class="dpad origin-pad" role="group" aria-label="Controles de desplazamiento">
+ <button type="button" class="up axis-y" data-origin-move="0,1" aria-label="Arriba: una unidad"><span class="dir-symbol" aria-hidden="true">↑</span>Arriba</button>
+ <button type="button" class="left axis-x" data-origin-move="-1,0" aria-label="Izquierda: una unidad"><span class="dir-symbol" aria-hidden="true">←</span>Izquierda</button>
+ <button type="button" class="reset origin-reset" aria-label="Regresar al origen (0,0)">Regresar al origen<br>(0,0)</button>
+ <button type="button" class="right axis-x" data-origin-move="1,0" aria-label="Derecha: una unidad"><span class="dir-symbol" aria-hidden="true">→</span>Derecha</button>
+ <button type="button" class="down axis-y" data-origin-move="0,-1" aria-label="Abajo: una unidad"><span class="dir-symbol" aria-hidden="true">↓</span>Abajo</button></div>
+ <div class="origin-coords"><span class="x">Δx = <b class="dx"></b></span><span class="y">Δy = <b class="dy"></b></span></div></div></div>
+ <div class="live text" aria-live="polite"></div><div class="feedback origin-message" role="status"></div>
+ <div class="stepbar"><button class="prev">← Anterior</button><button class="primary next">Siguiente paso →</button></div>
+ </div>`;
+ function update(){
+  let atTarget=x===tx&&y===ty;
+  q(el,'.count').textContent='Paso '+step+' de 4';
+  q(el,'.point-position').textContent=pair([x,y]);q(el,'.dx').textContent=fmt(x);q(el,'.dy').textContent=fmt(y);
+  q(el,'.g').innerHTML=graph(a,[x,y],{showLine:step>=3&&atTarget,horizontal:x!==0,vertical:y!==0,onlyA:x===0&&y===0,labels:['O(0, 0)',(atTarget?'A':'P')+pair([x,y])],aria:'Plano cartesiano. Posición actual '+pair([x,y])+'. Meta A'+pair(b)});
+  let str='';
+  if(step===0)str='<strong>Punto de partida:</strong> origen (0,0).<p>Usa los botones para comenzar. '+horizontalStep(a,b)+'</p>';
+  if(step===1)str='<strong>Paso 1. Cambio horizontal</strong><p>'+horizontalStep(a,b)+'</p><p class="x">Posición X actual: '+fmt(x)+' · meta: '+fmt(tx)+'</p>';
+  if(step===2)str='<strong>Paso 2. Cambio vertical</strong><p class="x">Δx = '+fmt(tx)+'</p><p>'+verticalStep(a,b)+'</p><p class="y">Posición Y actual: '+fmt(y)+' · meta: '+fmt(ty)+'</p>'+(atTarget?'<p><strong>¡Encontraste el punto A'+pair(b)+'!</strong> Presiona Siguiente paso para unir los puntos.</p>':'');
+  if(step===3)str='<strong>Paso 3. Une el origen con el punto A'+pair(b)+'.</strong>'+fullFormula;
+  if(step===4)str='<strong>Paso 4. Calcula e interpreta la pendiente</strong>'+solution(a,b);
+  q(el,'.text').innerHTML=str;
+  const status=q(el,'.origin-message');feedback(status,notice||((step===2&&atTarget)?'¡Correcto! Alcanzaste el punto solicitado.':''),step===2&&atTarget?true:undefined);status.className+=' origin-message';
+  q(el,'.prev').disabled=step===0;
+  q(el,'.next').disabled=step===1&&x!==tx||step===2&&!atTarget||step===4;
+  qa(el,'[data-origin-move]').forEach(btn=>{btn.disabled=step>=3});
+ }
+ function move(dx,dy){
+  if(step>=3)return;
+  notice='';
+  if(step===0)step=1;
+  if(dy!==0&&x!==tx){notice='Primero llega a la coordenada X = '+fmt(tx)+'. Después podrás subir o bajar.';update();return;}
+  if(dx!==0&&y!==0){notice='Regresa a Y = 0 antes de cambiar el desplazamiento horizontal.';update();return;}
+  const nx=clamp(x+dx,-5,5),ny=clamp(y+dy,-5,5);
+  if(nx===x&&ny===y)notice='Has alcanzado el límite del plano. Usa la dirección contraria.';
+  x=nx;y=ny;
+  step=x===tx?2:1;
+  if(!notice&&step===1&&dx!==0&&Math.abs(tx-x)>Math.abs(tx-(x-dx)))notice='Observa el signo de X y prueba la dirección contraria.';
+  if(!notice&&step===2&&dy!==0&&Math.abs(ty-y)>Math.abs(ty-(y-dy)))notice='Observa el signo de Y y prueba la dirección contraria.';
+  update();
+ }
+ qa(el,'[data-origin-move]').forEach(btn=>btn.onclick=()=>{const [dx,dy]=btn.dataset.originMove.split(',').map(Number);move(dx,dy)});
+ q(el,'.next').onclick=()=>{notice='';if(step===0)step=1;else if(step===1&&x===tx)step=2;else if(step===2&&x===tx&&y===ty)step=3;else if(step===3)step=4;update()};
+ q(el,'.prev').onclick=()=>{notice='';if(step===1){step=0;x=0;y=0}else if(step===2){step=1;x=0;y=0}else if(step===3){step=2}else if(step===4){step=3}update()};
+ q(el,'.reset').onclick=()=>{step=0;x=0;y=0;notice='';update()};update();
+}
 function stepExample(el,a,b,opt={}){
+ if(opt.origin){originExample(el,a,b,opt);return;}
  let step=0,origin=opt.origin||false,biz=opt.biz||false,max=biz||opt.six?5:4;
  el.innerHTML=`<div class="card"><div class="row between"><strong>${opt.title||'Ejemplo interactivo'}</strong><span class="muted count"></span></div><div class="g"></div><div class="live text" aria-live="polite"></div><div class="stepbar"><button class="prev">← Anterior</button><button class="primary next">Siguiente paso →</button></div><div class="row center"><button class="reset">${origin?'Regresar al origen (0,0)':'Regresar al inicio'}</button></div></div>`;
  const [dx,dy]=diff(a,b),m=slope(a,b),t=kind(a,b);
