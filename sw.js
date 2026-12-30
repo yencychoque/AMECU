@@ -1,6 +1,6 @@
-const CACHE = 'amecu-platform-v9';
+const CACHE = 'amecu-platform-v10';
 const ROOT = self.registration.scope;
-const CORE = ['index.html','manifest.webmanifest','pwa.js','clase01/index.html','clase02/index.html','clase03/index.html','clase14/index.html','clase15/index.html','clase14/icon-192.png','clase14/icon-512.png'];
+const CORE = ['index.html','manifest.webmanifest','pwa.js','clase01/index.html','clase02/index.html','clase03/index.html','clase04/index.html','clase14/index.html','clase15/index.html','clase14/icon-192.png','clase14/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE.map(path => new Request(new URL(path, ROOT), {cache:'reload'})))).then(() => self.skipWaiting()));
 });
